@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 Int                 @id @default(autoincrement())
+  name               String
+  email              String              @unique
+  passwordHash       String
+  role               String              @default("WOMAN")
+  phone              String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  emergencyContacts  EmergencyContact[]
+  emergencyEvents    EmergencyEvent[]
+  mentorshipRequests MentorshipRequest[]
+}
+
+model EmergencyEvent {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  type      String   @default("SOS")
+  status    String   @default("ACTIVE")
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model EmergencyContact {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  name         String
+  phone        String
+  relationship String?
+  isPrimary    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Job {
+  id          Int      @id @default(autoincrement())
+  title       String
+  company     String
+  description String
+  location    String
+  jobType     String
+  category    String
+  salary      String?
+  skills      String?
+  applyUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime
+
+  @@index([category])
+  @@index([createdAt])
+  @@index([jobType])
+  @@index([location])
+}
+
+model FreelanceOpportunity {
+  id          Int      @id @default(autoincrement())
+  title       String
+  client      String
+  description String
+  category    String
+  location    String
+  workType    String
+  budget      String?
+  skills      String?
+  applyUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@index([location])
+  @@index([workType])
+  @@index([createdAt])
+}
+
+model Mentor {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  profileImage String?
+  bio          String
+  expertise    String
+  experience   Int
+  industry     String
+  skills       String
+  availability String
+  rating       Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  mentorshipRequests MentorshipRequest[]
+}
+
+model MentorshipRequest {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  mentorId  Int
+  message   String?
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mentor Mentor @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+
+  sessions MentorshipSession[]
+
+  @@index([userId])
+  @@index([mentorId])
+  @@index([status])
+}
+
+model MentorshipSession {
+  id                  Int               @id @default(autoincrement())
+  mentorshipRequestId Int
+  scheduledAt         DateTime
+  duration            Int               @default(60)
+  meetingUrl          String?
+  status              String            @default("SCHEDULED")
+  createdAt           DateTime          @default(now())
+  mentorshipRequest   MentorshipRequest @relation(fields: [mentorshipRequestId], references: [id], onDelete: Cascade)
+
+  @@index([mentorshipRequestId])
+  @@index([scheduledAt])
+}

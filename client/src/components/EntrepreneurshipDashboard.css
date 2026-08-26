@@ -1,0 +1,3477 @@
+/* =========================================================
+   SAKHI - ENTREPRENEURSHIP DASHBOARD
+========================================================= */
+
+.entrepreneurship-dashboard {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 20px;
+  color: #64152f;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.entrepreneurship-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 28px;
+
+  background: linear-gradient(
+    135deg,
+    #fff1f6,
+    #fff9fb
+  );
+
+  border: 1px solid #f4c9d8;
+  border-radius: 18px;
+
+  margin-bottom: 20px;
+}
+
+.entrepreneurship-eyebrow {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+
+  color: #d4145a;
+}
+
+.entrepreneurship-header h1 {
+  margin: 0 0 8px;
+
+  font-size: 28px;
+  line-height: 1.3;
+
+  color: #64152f;
+}
+
+.entrepreneurship-header p {
+  max-width: 680px;
+
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.entrepreneurship-header-icon {
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #ffe3ed;
+
+  border-radius: 16px;
+
+  font-size: 28px;
+}
+
+
+/* =========================================================
+   QUICK NAVIGATION
+========================================================= */
+
+.entrepreneurship-quick-nav {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+}
+
+.entrepreneurship-quick-card {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #f4c9d8;
+
+  border-radius: 13px;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.entrepreneurship-quick-card:hover {
+  background: #fff1f6;
+
+  border-color: #d4145a;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 18px rgba(190, 24, 93, 0.08);
+}
+
+.entrepreneurship-quick-card.active {
+  background: #fff1f6;
+
+  border-color: #d4145a;
+
+  box-shadow:
+    0 5px 15px rgba(190, 24, 93, 0.07);
+}
+
+.entrepreneurship-quick-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #ffe3ed;
+
+  border-radius: 10px;
+
+  font-size: 18px;
+}
+
+.entrepreneurship-quick-card strong {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #64152f;
+
+  font-size: 13px;
+}
+
+.entrepreneurship-quick-card small {
+  color: #667085;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.entrepreneurship-main {
+  display: grid;
+
+  grid-template-columns: 210px 1fr;
+
+  gap: 20px;
+
+  margin-bottom: 25px;
+
+  align-items: start;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.entrepreneurship-sidebar {
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #f4c9d8;
+
+  border-radius: 16px;
+
+  height: fit-content;
+}
+
+.entrepreneurship-sidebar-title {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #d4145a;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.entrepreneurship-sidebar-button {
+  width: 100%;
+
+  padding: 11px 12px;
+
+  margin-bottom: 4px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #667085;
+
+  font-size: 13px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.entrepreneurship-sidebar-button:hover {
+  background: #fff1f6;
+
+  color: #64152f;
+
+  transform: translateX(2px);
+}
+
+.entrepreneurship-sidebar-button.active {
+  background: #ffe3ed;
+
+  color: #d4145a;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.entrepreneurship-content {
+  min-width: 0;
+
+  padding: 25px;
+
+  background: #ffffff;
+
+  border: 1px solid #f4c9d8;
+
+  border-radius: 16px;
+}
+
+.entrepreneurship-content-header {
+  margin-bottom: 25px;
+}
+
+.entrepreneurship-content-eyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #d4145a;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.entrepreneurship-content-header h2 {
+  margin: 0 0 8px;
+
+  color: #64152f;
+
+  font-size: 24px;
+
+  line-height: 1.3;
+}
+
+.entrepreneurship-content-header p {
+  max-width: 720px;
+
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   OVERVIEW
+========================================================= */
+
+.entrepreneurship-overview-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.entrepreneurship-feature-card {
+  padding: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #fff9fb,
+    #fff1f6
+  );
+
+  border: 1px solid #f4c9d8;
+
+  border-radius: 15px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.entrepreneurship-feature-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 25px rgba(190, 24, 93, 0.08);
+}
+
+.entrepreneurship-feature-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+
+  background: #ffe3ed;
+
+  border-radius: 11px;
+
+  font-size: 20px;
+}
+
+.entrepreneurship-feature-card h3 {
+  margin: 0 0 8px;
+
+  color: #64152f;
+
+  font-size: 17px;
+}
+
+.entrepreneurship-feature-card p {
+  margin: 0 0 16px;
+
+  color: #667085;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.primary-entrepreneurship-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 14px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #d4145a;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.primary-entrepreneurship-button:hover {
+  background: #b8124e;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 14px rgba(180, 18, 78, 0.18);
+}
+
+.primary-entrepreneurship-button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   GENERIC CARD GRID
+========================================================= */
+
+.entrepreneurship-card-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   BUSINESS IDEAS
+========================================================= */
+
+.business-idea-card {
+  padding: 21px;
+
+  background: #ffffff;
+
+  border: 1px solid #f1dce5;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 6px 20px rgba(70, 45, 80, 0.05);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.business-idea-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #edbfd1;
+
+  box-shadow:
+    0 12px 28px rgba(70, 45, 80, 0.09);
+}
+
+.business-idea-icon {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+
+  background: #fff0f5;
+
+  border-radius: 12px;
+
+  font-size: 22px;
+}
+
+.business-idea-category {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #d4145a;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.business-idea-card h3 {
+  margin: 0 0 8px;
+
+  color: #64152f;
+
+  font-size: 17px;
+
+  line-height: 1.35;
+}
+
+.business-idea-card p {
+  margin: 0 0 17px;
+
+  color: #667085;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   START A BUSINESS
+========================================= */
+
+.startup-business-container {
+  width: 100%;
+}
+
+.startup-intro-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 28px;
+  border-radius: 18px;
+  background: #fff7fb;
+  border: 1px solid #f3dce8;
+}
+
+.startup-intro-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  font-size: 30px;
+}
+
+.startup-section-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #b04a78;
+}
+
+.startup-intro-box h3 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.startup-intro-box p {
+  margin: 0;
+  line-height: 1.7;
+  color: #666;
+}
+
+
+/* ROADMAP */
+
+.startup-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.startup-roadmap-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 70px 1fr 30px;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  text-align: left;
+  border: 1px solid #eadfe5;
+  border-radius: 17px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.startup-roadmap-card:hover {
+  transform: translateY(-2px);
+  border-color: #d58aaa;
+  box-shadow: 0 10px 25px rgba(130, 70, 100, 0.08);
+}
+
+.startup-roadmap-number {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #fff0f6;
+  color: #b04a78;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.startup-roadmap-content span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #b04a78;
+}
+
+.startup-roadmap-content h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  color: #292329;
+}
+
+.startup-roadmap-content p {
+  margin: 0;
+  max-width: 750px;
+  line-height: 1.6;
+  color: #6d676b;
+}
+
+.startup-roadmap-arrow {
+  font-size: 22px;
+  color: #b04a78;
+}
+
+
+/* DETAIL PAGE */
+
+.startup-step-details {
+  width: 100%;
+}
+
+.startup-back-button {
+  margin-bottom: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #a84672;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.startup-detail-content {
+  width: 100%;
+}
+
+.startup-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 30px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  background: #fff7fb;
+  border: 1px solid #f1dce6;
+}
+
+.startup-detail-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  font-size: 34px;
+}
+
+.startup-detail-hero span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #b04a78;
+}
+
+.startup-detail-hero h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.startup-detail-hero p {
+  margin: 0;
+  max-width: 800px;
+  line-height: 1.7;
+  color: #686168;
+}
+
+
+/* INFORMATION */
+
+.startup-detail-section {
+  padding: 24px;
+  margin-bottom: 18px;
+  border: 1px solid #ece5e9;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.startup-detail-section h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.startup-detail-section p {
+  margin: 0;
+  line-height: 1.75;
+  color: #666;
+}
+
+
+/* CHECKLIST */
+
+.startup-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.startup-check-card {
+  padding: 23px;
+  border: 1px solid #ece5e9;
+  border-radius: 17px;
+  background: #ffffff;
+}
+
+.startup-check-card > div {
+  margin-bottom: 12px;
+  font-size: 25px;
+}
+
+.startup-check-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.startup-check-card p {
+  margin: 0;
+  line-height: 1.65;
+  color: #6b6669;
+}
+
+
+/* VALIDATION */
+
+.startup-validation-box {
+  padding: 28px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: #faf7f9;
+  border: 1px solid #e9dfe4;
+}
+
+.startup-validation-box > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  color: #b04a78;
+}
+
+.startup-validation-box h3 {
+  margin: 7px 0 20px;
+  font-size: 21px;
+}
+
+.startup-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.startup-question-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #4e494d;
+}
+
+.startup-question-list input {
+  width: 17px;
+  height: 17px;
+  accent-color: #b04a78;
+}
+
+
+/* ACTION */
+
+.startup-action-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e7dfe3;
+}
+
+.startup-action-box h3 {
+  margin: 0 0 7px;
+}
+
+.startup-action-box p {
+  margin: 0;
+  line-height: 1.6;
+  color: #6b6669;
+}
+
+
+/* COMPLETION */
+
+.startup-completion-box {
+  padding: 40px;
+  margin-top: 22px;
+  text-align: center;
+  border-radius: 20px;
+  background: #fff7fb;
+  border: 1px solid #f1dce6;
+}
+
+.startup-completion-icon {
+  margin-bottom: 12px;
+  font-size: 40px;
+}
+
+.startup-completion-box h3 {
+  margin: 0 0 10px;
+  font-size: 25px;
+}
+
+.startup-completion-box p {
+  max-width: 650px;
+  margin: 0 auto 22px;
+  line-height: 1.7;
+  color: #666;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .startup-intro-box {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .startup-roadmap-card {
+    grid-template-columns: 52px 1fr 20px;
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .startup-roadmap-number {
+    width: 48px;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .startup-roadmap-content h3 {
+    font-size: 16px;
+  }
+
+  .startup-roadmap-content p {
+    font-size: 13px;
+  }
+
+  .startup-detail-hero {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .startup-detail-hero h2 {
+    font-size: 23px;
+  }
+
+  .startup-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .startup-action-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+
+/* =========================================================
+   FUNDING & LOANS
+   ========================================================= */
+
+.funding-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+
+/* =========================================================
+   FUNDING INTRO
+   ========================================================= */
+
+.funding-intro-box {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #fff7ed,
+    #fff1f2
+  );
+  border: 1px solid #f5d9d2;
+}
+
+.funding-intro-icon {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  background: #ffffff;
+  font-size: 32px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.funding-section-label {
+  display: block;
+  margin-bottom: 7px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: #b45309;
+}
+
+.funding-intro-box h3 {
+  margin: 0 0 8px;
+
+  font-size: 25px;
+  line-height: 1.25;
+
+  color: #292524;
+}
+
+.funding-intro-box p {
+  margin: 0;
+
+  max-width: 700px;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: #78716c;
+}
+
+
+/* =========================================================
+   FUNDING OPTION GRID
+   ========================================================= */
+
+.funding-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.funding-option-card {
+  position: relative;
+
+  padding: 26px;
+
+  border: 1px solid #eee7e3;
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.045);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.funding-option-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #f0c9c1;
+
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+}
+
+.funding-option-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 16px;
+
+  background: #fff5f2;
+
+  font-size: 27px;
+}
+
+.funding-option-label {
+  display: block;
+  margin-bottom: 7px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+
+  color: #a16207;
+}
+
+.funding-option-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 20px;
+
+  color: #292524;
+}
+
+.funding-option-card p {
+  min-height: 75px;
+
+  margin: 0 0 18px;
+
+  font-size: 13.5px;
+  line-height: 1.65;
+
+  color: #78716c;
+}
+
+
+/* =========================================================
+   FUNDING CARD POINTS
+   ========================================================= */
+
+.funding-card-points {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-bottom: 22px;
+}
+
+.funding-card-points span {
+  font-size: 12.5px;
+  color: #57534e;
+}
+
+
+/* =========================================================
+   FUNDING GUIDE
+   ========================================================= */
+
+.funding-guide {
+  padding: 28px;
+
+  border-radius: 20px;
+
+  background: #fafafa;
+
+  border: 1px solid #ece7e4;
+}
+
+.funding-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 24px;
+}
+
+.funding-guide-header h3 {
+  margin: 0;
+
+  font-size: 22px;
+
+  color: #292524;
+}
+
+.funding-guide-icon {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  font-size: 24px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================================================
+   FUNDING GUIDE GRID
+   ========================================================= */
+
+.funding-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.funding-guide-step {
+  display: flex;
+  gap: 16px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #eee9e6;
+}
+
+.funding-guide-step > span {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: #fff1ed;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  color: #c2410c;
+}
+
+.funding-guide-step h4 {
+  margin: 0 0 6px;
+
+  font-size: 15px;
+
+  color: #292524;
+}
+
+.funding-guide-step p {
+  margin: 0;
+
+  font-size: 12.5px;
+  line-height: 1.6;
+
+  color: #78716c;
+}
+
+
+/* =========================================================
+   FUNDING CHECKLIST
+   ========================================================= */
+
+.funding-checklist {
+  display: grid;
+
+  grid-template-columns: auto 1fr;
+
+  column-gap: 18px;
+  row-gap: 16px;
+
+  padding: 25px 28px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #fdfcfb,
+    #fff8f5
+  );
+
+  border: 1px solid #eee4df;
+}
+
+.funding-checklist-icon {
+  width: 55px;
+  height: 55px;
+
+  grid-row: span 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  font-size: 25px;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.funding-checklist h3 {
+  margin: 0 0 5px;
+
+  font-size: 19px;
+
+  color: #292524;
+}
+
+.funding-checklist p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #78716c;
+}
+
+.funding-checklist-items {
+  grid-column: 2;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.funding-checklist-items span {
+  padding: 8px 13px;
+
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7dfdb;
+
+  font-size: 12px;
+
+  color: #57534e;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .funding-option-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .funding-option-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .funding-intro-box {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .funding-intro-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 25px;
+  }
+
+  .funding-intro-box h3 {
+    font-size: 21px;
+  }
+
+  .funding-option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-option-card:last-child {
+    grid-column: auto;
+  }
+
+  .funding-option-card p {
+    min-height: auto;
+  }
+
+  .funding-guide {
+    padding: 22px;
+  }
+
+  .funding-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-checklist {
+    grid-template-columns: auto 1fr;
+    padding: 22px;
+  }
+
+  .funding-checklist-items {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .funding-intro-box {
+    flex-direction: column;
+  }
+
+  .funding-intro-box h3 {
+    font-size: 19px;
+  }
+
+  .funding-option-card {
+    padding: 22px;
+  }
+
+  .funding-guide-header h3 {
+    font-size: 19px;
+  }
+
+  .funding-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-checklist-icon {
+    grid-row: auto;
+  }
+
+  .funding-checklist-items {
+    grid-column: auto;
+  }
+
+}
+/* =========================================================
+   FUNDING DETAIL PAGE
+   ========================================================= */
+
+.funding-detail-page {
+  width: 100%;
+}
+
+.funding-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 22px;
+  padding: 9px 14px;
+
+  border: 1px solid #e7dfdb;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #57534e;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.funding-back-button:hover {
+  background: #fff7f4;
+  border-color: #e8c8c0;
+  color: #9a3412;
+}
+
+
+/* HERO */
+
+.funding-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 28px;
+
+  margin-bottom: 22px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #fff7ed,
+    #fff1f2
+  );
+
+  border: 1px solid #f2ddd7;
+}
+
+.funding-detail-icon {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  font-size: 32px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.funding-detail-hero h2 {
+  margin: 4px 0 8px;
+
+  font-size: 27px;
+
+  color: #292524;
+}
+
+.funding-detail-hero p {
+  margin: 0;
+
+  max-width: 720px;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: #78716c;
+}
+
+
+/* DETAIL CARDS */
+
+.funding-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.funding-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #ece6e2;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.035);
+}
+
+.funding-detail-card span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  color: #a16207;
+}
+
+.funding-detail-card strong {
+  font-size: 13px;
+  line-height: 1.6;
+
+  font-weight: 600;
+
+  color: #44403c;
+}
+
+
+/* INFORMATION */
+
+.funding-detail-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.funding-detail-information > div {
+  padding: 24px;
+
+  border-radius: 18px;
+
+  background: #fafafa;
+
+  border: 1px solid #ece7e4;
+}
+
+.funding-detail-information h3 {
+  margin: 0 0 14px;
+
+  font-size: 18px;
+
+  color: #292524;
+}
+
+.funding-detail-information p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  color: #78716c;
+}
+
+.funding-detail-information ul {
+  margin: 0;
+  padding-left: 19px;
+
+  color: #57534e;
+}
+
+.funding-detail-information li {
+  margin-bottom: 9px;
+
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .funding-detail-hero {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .funding-detail-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 25px;
+  }
+
+  .funding-detail-hero h2 {
+    font-size: 22px;
+  }
+
+  .funding-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-detail-information {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .funding-detail-hero {
+    flex-direction: column;
+  }
+
+}
+/* =====================================================
+   GOVERNMENT SCHEMES
+   ===================================================== */
+
+.government-schemes-section {
+  width: 100%;
+}
+
+.government-schemes-intro {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff7fb, #f7f2ff);
+  border: 1px solid #f0dce9;
+}
+
+.government-schemes-intro-icon {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #ffffff;
+  font-size: 34px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.government-schemes-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #9b4d7d;
+}
+
+.government-schemes-intro h3 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: #29232b;
+}
+
+.government-schemes-intro p {
+  max-width: 780px;
+  margin: 0;
+  line-height: 1.7;
+  color: #6d6470;
+}
+
+
+/* SCHEME GRID */
+
+.government-schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+
+/* SCHEME CARD */
+
+.government-scheme-card {
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #eee5eb;
+  box-shadow: 0 8px 25px rgba(50, 30, 50, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.government-scheme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(50, 30, 50, 0.09);
+}
+
+.government-scheme-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #fff3f8;
+  font-size: 28px;
+}
+
+.government-scheme-category {
+  display: inline-block;
+  margin-bottom: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #a14f80;
+}
+
+.government-scheme-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #29232b;
+}
+
+.government-scheme-card > p {
+  margin: 0 0 20px;
+  line-height: 1.65;
+  color: #706773;
+}
+
+
+/* DETAILS */
+
+.government-scheme-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.government-scheme-details div {
+  padding: 13px;
+  border-radius: 12px;
+  background: #faf7fa;
+}
+
+.government-scheme-details span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #9a909a;
+}
+
+.government-scheme-details strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #433a43;
+}
+
+
+/* OFFICIAL WEBSITE BUTTON */
+
+.government-scheme-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #a94f81;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.government-scheme-button:hover {
+  background: #8f3f6b;
+  transform: translateY(-1px);
+}
+
+
+/* NOTICE */
+
+.government-schemes-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fffaf0;
+  border: 1px solid #f1dfb9;
+}
+
+.government-schemes-notice-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.government-schemes-notice h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #5b4930;
+}
+
+.government-schemes-notice p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 13px;
+  color: #75664e;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .government-schemes-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .government-schemes-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .government-schemes-intro h3 {
+    font-size: 21px;
+  }
+
+  .government-scheme-card {
+    padding: 20px;
+  }
+
+  .government-scheme-details {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =====================================================
+   WOMEN ENTREPRENEURS
+   ===================================================== */
+
+.women-entrepreneurs-section {
+  width: 100%;
+}
+
+.women-entrepreneurs-intro {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  margin-bottom: 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff7fb, #ffffff);
+  border: 1px solid #f1dce8;
+}
+
+.women-entrepreneurs-intro-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  background: #fce7f3;
+  font-size: 34px;
+}
+
+.entrepreneurs-section-label {
+  display: block;
+  margin-bottom: 7px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #a14b78;
+}
+
+.women-entrepreneurs-intro h3 {
+  margin: 0 0 8px;
+
+  font-size: 25px;
+  color: #2d2330;
+}
+
+.women-entrepreneurs-intro p {
+  max-width: 760px;
+  margin: 0;
+
+  line-height: 1.7;
+  color: #716671;
+}
+
+
+/* CARDS */
+
+.women-entrepreneurs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.woman-entrepreneur-card {
+  position: relative;
+
+  padding: 26px;
+
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #eee3e9;
+
+  box-shadow: 0 8px 25px rgba(60, 30, 50, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.woman-entrepreneur-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #e4bfd2;
+
+  box-shadow: 0 15px 35px rgba(60, 30, 50, 0.09);
+}
+
+.woman-entrepreneur-avatar {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 17px;
+  background: #fce7f3;
+
+  font-size: 30px;
+}
+
+.woman-entrepreneur-category {
+  display: inline-block;
+
+  margin-bottom: 9px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+
+  color: #a14b78;
+}
+
+.woman-entrepreneur-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 20px;
+  color: #302630;
+}
+
+.woman-entrepreneur-card p {
+  margin: 0 0 18px;
+
+  line-height: 1.65;
+  color: #716671;
+}
+
+.woman-entrepreneur-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 22px;
+}
+
+.woman-entrepreneur-tags span {
+  padding: 6px 11px;
+
+  border-radius: 20px;
+
+  background: #faf1f6;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  color: #8d5572;
+}
+
+
+/* =====================================================
+   JOURNEY DETAILS
+   ===================================================== */
+
+.entrepreneur-journey-details {
+  width: 100%;
+}
+
+.entrepreneur-journey-back {
+  border: none;
+  background: transparent;
+
+  padding: 0;
+  margin-bottom: 22px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  color: #9b4b76;
+
+  cursor: pointer;
+}
+
+.entrepreneur-journey-back:hover {
+  color: #713454;
+}
+
+
+/* HERO */
+
+.entrepreneur-journey-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  padding: 32px;
+  margin-bottom: 25px;
+
+  border-radius: 22px;
+
+  background: linear-gradient(
+    135deg,
+    #fff6fa,
+    #ffffff
+  );
+
+  border: 1px solid #efdce7;
+}
+
+.entrepreneur-journey-icon {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 22px;
+
+  background: #fce7f3;
+
+  font-size: 42px;
+}
+
+.entrepreneur-journey-hero span {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  color: #a14b78;
+}
+
+.entrepreneur-journey-hero h2 {
+  margin: 0 0 10px;
+
+  font-size: 30px;
+  color: #302630;
+}
+
+.entrepreneur-journey-hero p {
+  max-width: 780px;
+  margin: 0;
+
+  line-height: 1.7;
+  color: #716671;
+}
+
+
+/* JOURNEY CARDS */
+
+.entrepreneur-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  margin-bottom: 24px;
+}
+
+.entrepreneur-journey-card {
+  padding: 24px;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+  border: 1px solid #eee3e9;
+}
+
+.entrepreneur-journey-card > div {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 17px;
+
+  border-radius: 14px;
+
+  background: #faf0f6;
+
+  font-size: 23px;
+}
+
+.entrepreneur-journey-card span {
+  display: block;
+  margin-bottom: 7px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+
+  color: #a14b78;
+}
+
+.entrepreneur-journey-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 18px;
+  color: #302630;
+}
+
+.entrepreneur-journey-card p {
+  margin: 0;
+
+  line-height: 1.7;
+  font-size: 14px;
+
+  color: #716671;
+}
+
+
+/* ADVICE */
+
+.entrepreneur-advice-box {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+
+  padding: 28px;
+  margin-bottom: 24px;
+
+  border-radius: 20px;
+
+  background: #fff9fc;
+  border: 1px solid #efdce7;
+}
+
+.entrepreneur-advice-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: #fce7f3;
+
+  font-size: 25px;
+}
+
+.entrepreneur-advice-box span {
+  display: block;
+  margin-bottom: 7px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+
+  color: #a14b78;
+}
+
+.entrepreneur-advice-box h3 {
+  margin: 0 0 8px;
+
+  font-size: 20px;
+  color: #302630;
+}
+
+.entrepreneur-advice-box p {
+  margin: 0;
+
+  line-height: 1.7;
+  color: #716671;
+}
+
+
+/* FINAL ACTION */
+
+.entrepreneur-journey-action {
+  padding: 30px;
+
+  text-align: center;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #fff5fa,
+    #fdf8fb
+  );
+
+  border: 1px solid #efdce7;
+}
+
+.entrepreneur-journey-action h3 {
+  margin: 0 0 8px;
+
+  font-size: 22px;
+  color: #302630;
+}
+
+.entrepreneur-journey-action p {
+  margin: 0 auto 20px;
+
+  max-width: 620px;
+
+  line-height: 1.6;
+  color: #716671;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .women-entrepreneurs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .entrepreneur-journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .women-entrepreneurs-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .entrepreneur-journey-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .entrepreneur-journey-hero h2 {
+    font-size: 24px;
+  }
+
+  .entrepreneur-advice-box {
+    flex-direction: column;
+  }
+
+}
+/* =========================================================
+   BUSINESS LEARNING
+   ========================================================= */
+
+.business-learning-section {
+  width: 100%;
+}
+
+/* Learning category toolbar */
+
+.business-learning-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #eee5ec;
+  border-radius: 18px;
+}
+
+.business-learning-toolbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.business-learning-toolbar-left span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #a06a8c;
+}
+
+.business-learning-toolbar-left h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #2f2630;
+}
+
+.business-learning-filter {
+  min-width: 190px;
+}
+
+.business-learning-filter select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd4dc;
+  border-radius: 10px;
+  background: #fff;
+  color: #3b3139;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.business-learning-filter select:focus {
+  border-color: #b77a9f;
+  box-shadow: 0 0 0 3px rgba(183, 122, 159, 0.12);
+}
+
+
+/* Course grid */
+
+.business-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+
+/* Course card */
+
+.business-learning-card {
+  position: relative;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #eee5ec;
+  border-radius: 20px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.business-learning-card:hover {
+  transform: translateY(-5px);
+  border-color: #d7b5c9;
+  box-shadow: 0 14px 35px rgba(72, 45, 63, 0.09);
+}
+
+
+/* Course icon */
+
+.business-learning-card-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #f8eef4;
+  font-size: 28px;
+}
+
+
+/* Category */
+
+.business-learning-card-category {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #a06a8c;
+}
+
+
+/* Title */
+
+.business-learning-card h3 {
+  margin: 0 0 10px;
+  color: #2f2630;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+
+/* Description */
+
+.business-learning-card p {
+  margin: 0 0 20px;
+  color: #716771;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* Topics */
+
+.business-learning-topics {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.business-learning-topics li {
+  position: relative;
+  margin-bottom: 9px;
+  padding-left: 22px;
+  color: #514851;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.business-learning-topics li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #a06a8c;
+}
+
+
+/* Start learning button */
+
+.business-learning-button {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 18px;
+  background: #a06a8c;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.business-learning-button:hover {
+  background: #895675;
+  transform: translateY(-1px);
+}
+
+
+/* No results */
+
+.business-learning-empty {
+  padding: 60px 25px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #eee5ec;
+  border-radius: 20px;
+}
+
+.business-learning-empty-icon {
+  margin-bottom: 15px;
+  font-size: 42px;
+}
+
+.business-learning-empty h3 {
+  margin: 0 0 8px;
+  color: #2f2630;
+  font-size: 21px;
+}
+
+.business-learning-empty p {
+  margin: 0;
+  color: #716771;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   COURSE DETAILS
+   ========================================================= */
+
+.business-course-details {
+  width: 100%;
+}
+
+.business-course-back-button {
+  margin-bottom: 22px;
+  padding: 10px 16px;
+  border: 1px solid #e4d9e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #665965;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.business-course-back-button:hover {
+  background: #f8f1f5;
+  border-color: #cdaabd;
+}
+
+
+/* Course hero */
+
+.business-course-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 25px;
+  padding: 30px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #fbf2f7,
+    #f7eef3
+  );
+  border: 1px solid #eadbe4;
+}
+
+.business-course-hero-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #ffffff;
+  font-size: 38px;
+  box-shadow: 0 8px 20px rgba(80, 50, 70, 0.07);
+}
+
+.business-course-hero span {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #a06a8c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.business-course-hero h2 {
+  margin: 0 0 8px;
+  color: #2f2630;
+  font-size: 30px;
+}
+
+.business-course-hero p {
+  margin: 0;
+  color: #716771;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* Course topic section */
+
+.business-course-topics-box {
+  padding: 28px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #eee5ec;
+  border-radius: 20px;
+}
+
+.business-course-topics-box h3 {
+  margin: 0 0 20px;
+  color: #2f2630;
+  font-size: 21px;
+}
+
+.business-course-topic-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.business-course-topic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #faf7f9;
+  border: 1px solid #eee5ec;
+}
+
+.business-course-topic-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0dfe9;
+  color: #8d5876;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.business-course-topic span {
+  color: #514851;
+  font-size: 14px;
+}
+
+
+/* Course action */
+
+.business-course-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 28px;
+  background: #ffffff;
+  border: 1px solid #eee5ec;
+  border-radius: 20px;
+}
+
+.business-course-action h3 {
+  margin: 0 0 6px;
+  color: #2f2630;
+  font-size: 19px;
+}
+
+.business-course-action p {
+  margin: 0;
+  color: #716771;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .business-learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .business-learning-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-learning-filter {
+    width: 100%;
+  }
+
+  .business-learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .business-course-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .business-course-topic-list {
+    grid-template-columns: 1fr;
+  }
+
+  .business-course-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-course-action .business-learning-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .business-learning-card {
+    padding: 20px;
+  }
+
+  .business-course-hero {
+    padding: 22px;
+  }
+
+  .business-course-hero h2 {
+    font-size: 24px;
+  }
+
+  .business-course-topics-box {
+    padding: 20px;
+  }
+}
+/* =========================================================
+   RURAL ACCESSIBILITY
+   ========================================================= */
+
+.rural-access-section {
+  width: 100%;
+  padding: 10px 0 30px;
+}
+
+
+/* HERO */
+
+.rural-access-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  margin-bottom: 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f7f2ff, #fff8fc);
+  border: 1px solid #eadff5;
+}
+
+.rural-access-hero-icon {
+  min-width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #ffffff;
+  font-size: 38px;
+  box-shadow: 0 8px 24px rgba(80, 50, 100, 0.08);
+}
+
+.rural-access-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #8b5aa8;
+}
+
+.rural-access-hero h3 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  color: #2f2535;
+}
+
+.rural-access-hero p {
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.7;
+  color: #716775;
+  font-size: 14px;
+}
+
+
+/* SECTION HEADING */
+
+.rural-access-heading {
+  margin-bottom: 22px;
+}
+
+.rural-access-heading > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #9a6bb3;
+}
+
+.rural-access-heading h3 {
+  margin: 6px 0;
+  font-size: 23px;
+  color: #302635;
+}
+
+.rural-access-heading p {
+  margin: 0;
+  color: #776e79;
+  font-size: 14px;
+}
+
+
+/* RESOURCE GRID */
+
+.rural-access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+
+/* RESOURCE CARDS */
+
+.rural-access-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 285px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #eee7f1;
+  box-shadow: 0 8px 25px rgba(55, 40, 65, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.rural-access-card:hover {
+  transform: translateY(-5px);
+  border-color: #d8c3e3;
+  box-shadow: 0 14px 32px rgba(55, 40, 65, 0.1);
+}
+
+.rural-access-card-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #f7f0fb;
+  font-size: 27px;
+}
+
+.rural-access-card > span {
+  margin-bottom: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #9a6bb3;
+}
+
+.rural-access-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #302635;
+}
+
+.rural-access-card p {
+  flex: 1;
+  margin: 0 0 20px;
+  line-height: 1.65;
+  font-size: 13px;
+  color: #766d78;
+}
+
+
+/* ACCESSIBILITY BOX */
+
+.rural-accessibility-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px;
+  margin-top: 10px;
+  border-radius: 22px;
+  background: #faf7fc;
+  border: 1px solid #e9dff0;
+}
+
+.rural-accessibility-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #ffffff;
+  font-size: 27px;
+}
+
+.rural-accessibility-box > div:last-child > span {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: #9a6bb3;
+}
+
+.rural-accessibility-box h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #302635;
+}
+
+.rural-accessibility-box p {
+  margin: 0 0 18px;
+  max-width: 760px;
+  line-height: 1.65;
+  font-size: 13px;
+  color: #716775;
+}
+
+
+/* ACCESSIBILITY POINTS */
+
+.rural-accessibility-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rural-accessibility-points span {
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #ffffff;
+  border: 1px solid #e7dceb;
+  color: #62536a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* FINAL MESSAGE */
+
+.rural-access-message {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: #302635;
+  color: #ffffff;
+}
+
+.rural-access-message-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 25px;
+}
+
+.rural-access-message h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.rural-access-message p {
+  margin: 0;
+  line-height: 1.6;
+  color: #d9d1dc;
+  font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+  .rural-access-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .rural-access-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .rural-access-hero h3 {
+    font-size: 23px;
+  }
+
+  .rural-access-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rural-access-card {
+    min-height: auto;
+  }
+
+  .rural-accessibility-box {
+    flex-direction: column;
+    padding: 23px;
+  }
+
+  .rural-access-message {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .rural-access-hero {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .rural-access-heading h3 {
+    font-size: 20px;
+  }
+
+  .rural-access-card {
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .rural-accessibility-points {
+    flex-direction: column;
+  }
+
+  .rural-accessibility-points span {
+    width: fit-content;
+  }
+
+}
+/* =========================================================
+   ENTREPRENEURSHIP DASHBOARD — RESPONSIVE FIX
+   ========================================================= */
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 900px) {
+
+  .entrepreneurship-dashboard {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .entrepreneurship-header {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  .entrepreneurship-header h1 {
+    font-size: 24px;
+  }
+
+  .entrepreneurship-main {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .entrepreneurship-content {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .entrepreneurship-quick-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .entrepreneurship-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .entrepreneurship-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+  /* Main dashboard container */
+
+  .entrepreneurship-dashboard {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px auto;
+    padding: 10px;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+
+  /* Header */
+
+  .entrepreneurship-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .entrepreneurship-header h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .entrepreneurship-header p {
+    font-size: 13px;
+  }
+
+  .entrepreneurship-header-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+  }
+
+
+  /* Quick navigation */
+
+  .entrepreneurship-quick-nav {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .entrepreneurship-quick-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+  }
+
+
+  /* Main layout */
+
+  .entrepreneurship-main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+  }
+
+
+  /* Sidebar */
+
+  .entrepreneurship-sidebar {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+
+  .entrepreneurship-sidebar-title {
+    margin-bottom: 8px;
+  }
+
+  .entrepreneurship-sidebar-button {
+    width: 100%;
+    padding: 12px;
+  }
+
+
+  /* Content */
+
+  .entrepreneurship-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 17px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .entrepreneurship-content-header {
+    margin-bottom: 20px;
+  }
+
+  .entrepreneurship-content-header h2 {
+    font-size: 21px;
+  }
+
+  .entrepreneurship-content-header p {
+    font-size: 13px;
+  }
+
+
+  /* Overview */
+
+  .entrepreneurship-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .entrepreneurship-feature-card {
+    padding: 18px;
+  }
+
+
+  /* Generic cards */
+
+  .entrepreneurship-card-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .business-idea-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px;
+  }
+
+
+  /* Startup */
+
+  .startup-intro-box {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .startup-roadmap-card {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: 48px minmax(0, 1fr) 18px;
+  }
+
+  .startup-roadmap-content {
+    min-width: 0;
+  }
+
+
+  /* Funding */
+
+  .funding-section,
+  .funding-detail-page,
+  .government-schemes-section,
+  .women-entrepreneurs-section,
+  .business-learning-section,
+  .rural-access-section {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .funding-option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-detail-information {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Government schemes */
+
+  .government-schemes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .government-scheme-details {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Women entrepreneurs */
+
+  .women-entrepreneurs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .entrepreneur-journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Business learning */
+
+  .business-learning-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .business-learning-filter {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .business-learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .business-course-topic-list {
+    grid-template-columns: 1fr;
+  }
+
+  .business-course-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+
+  /* Rural access */
+
+  .rural-access-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ---------- SMALL MOBILE ---------- */
+
+@media (max-width: 480px) {
+
+  .entrepreneurship-dashboard {
+    padding: 8px;
+  }
+
+  .entrepreneurship-header {
+    padding: 17px;
+  }
+
+  .entrepreneurship-header h1 {
+    font-size: 20px;
+  }
+
+  .entrepreneurship-content {
+    padding: 14px;
+  }
+
+  .entrepreneurship-content-header h2 {
+    font-size: 19px;
+  }
+
+  .entrepreneurship-quick-card {
+    padding: 11px;
+  }
+
+  .entrepreneurship-feature-card,
+  .business-idea-card,
+  .funding-option-card,
+  .government-scheme-card,
+  .woman-entrepreneur-card,
+  .business-learning-card,
+  .rural-access-card {
+    padding: 17px;
+  }
+
+
+  /* Prevent long text from breaking layout */
+
+  .entrepreneurship-dashboard h1,
+  .entrepreneurship-dashboard h2,
+  .entrepreneurship-dashboard h3,
+  .entrepreneurship-dashboard h4,
+  .entrepreneurship-dashboard p,
+  .entrepreneurship-dashboard span {
+    overflow-wrap: anywhere;
+  }
+
+
+  /* Roadmap */
+
+  .startup-roadmap-card {
+    grid-template-columns: 42px minmax(0, 1fr) 15px;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .startup-roadmap-number {
+    width: 42px;
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .startup-roadmap-content h3 {
+    font-size: 15px;
+  }
+
+  .startup-roadmap-content p {
+    font-size: 12px;
+  }
+
+
+  /* Heroes */
+
+  .startup-detail-hero,
+  .funding-detail-hero,
+  .business-course-hero,
+  .entrepreneur-journey-hero,
+  .rural-access-hero {
+    padding: 18px;
+  }
+
+
+  /* Checklist */
+
+  .funding-checklist {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .funding-checklist-icon {
+    grid-row: auto;
+  }
+
+  .funding-checklist-items {
+    grid-column: auto;
+  }
+
+
+  /* Prevent horizontal overflow */
+
+  .entrepreneurship-dashboard * {
+    max-width: 100%;
+  }
+
+}

@@ -1,0 +1,38 @@
+const express = require("express");
+const cors = require("cors");
+
+const healthRoutes = require("./src/routes/health.routes");
+const authRoutes = require("./src/routes/auth.routes");
+const userRoutes = require("./src/routes/user.routes");
+const safetyRoutes = require("./src/routes/safety.routes");
+const contactRoutes = require("./src/routes/contact.routes");
+const jobRoutes = require("./src/routes/job.routes");
+const freelanceRoutes = require("./src/routes/freelance.routes");
+const mentorRoutes = require("./src/routes/mentor.routes");
+
+const app = express();
+
+const PORT = 5000;
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  })
+);
+
+app.use(express.json());
+
+app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/safety", safetyRoutes);
+app.use("/api/contacts", contactRoutes);
+app.use("/api/jobs", jobRoutes);
+app.use("/api/freelancing", freelanceRoutes);
+app.use("/api/mentors", mentorRoutes);
+
+app.listen(PORT, () => {
+  console.log(
+    `Sakhi server running on http://localhost:${PORT}`
+  );
+});

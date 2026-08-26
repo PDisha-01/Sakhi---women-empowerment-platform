@@ -1,0 +1,508 @@
+/* ================================
+   SAFETY CENTER
+================================ */
+
+.safety-center {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 35px 20px 60px;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.safety-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.safety-eyebrow,
+.sos-eyebrow {
+  display: block;
+  color: #e91e63;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.safety-header h2 {
+  margin: 0;
+  color: #5b1028;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.safety-header p {
+  margin: 8px 0 0;
+  color: #667085;
+  font-size: 16px;
+}
+
+.safety-header-icon {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff0f5;
+  border-radius: 18px;
+
+  font-size: 32px;
+}
+
+/* ================================
+   SOS CARD
+================================ */
+
+.sos-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 28px;
+  margin-bottom: 32px;
+
+  background: linear-gradient(
+    135deg,
+    #fff1f6,
+    #fff9fb
+  );
+
+  border: 1px solid #f5c5d5;
+  border-radius: 22px;
+
+  box-shadow: 0 8px 25px rgba(190, 24, 93, 0.05);
+}
+
+.sos-content h3 {
+  margin: 0 0 8px;
+
+  color: #5b1028;
+  font-size: 21px;
+}
+
+.sos-content p {
+  margin: 0;
+  color: #667085;
+  font-size: 15px;
+}
+
+.sos-button {
+  border: none;
+
+  background: #e91e4d;
+  color: white;
+
+  padding: 17px 25px;
+
+  border-radius: 15px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(233, 30, 99, 0.20);
+
+  transition: all 0.2s ease;
+}
+
+.sos-button:hover {
+  transform: translateY(-2px);
+  background: #d81745;
+}
+
+/* ================================
+   QUICK HELP
+================================ */
+
+.quick-help {
+  margin-bottom: 32px;
+}
+
+.quick-help h2 {
+  margin: 5px 0 18px;
+
+  color: #5b1028;
+  font-size: 22px;
+}
+
+/* Emergency services */
+
+.emergency-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e8ef;
+  border-radius: 17px;
+
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #f1a8c0;
+
+  box-shadow:
+    0 8px 20px rgba(190, 24, 93, 0.08);
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff0f5;
+
+  border-radius: 14px;
+
+  font-size: 23px;
+}
+
+.service-card strong {
+  display: block;
+
+  color: #111827;
+
+  margin-bottom: 5px;
+}
+
+.service-card span {
+  display: block;
+
+  color: #e91e63;
+
+  font-weight: 700;
+}
+
+/* ================================
+   THREE FEATURES
+================================ */
+
+.safety-feature-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 45px;
+}
+
+.feature-card {
+  min-height: 245px;
+
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #fff9fb,
+    #ffffff
+  );
+
+  border: 1px solid #e3e8ef;
+
+  border-radius: 19px;
+
+  box-shadow: 0 5px 18px rgba(190, 24, 93, 0.04);
+
+  transition: all 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(190, 24, 93, 0.08);
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff0f5;
+
+  border-radius: 14px;
+
+  font-size: 23px;
+
+  margin-bottom: 18px;
+}
+
+.feature-card h3 {
+  margin: 0 0 10px;
+
+  color: #5b1028;
+
+  font-size: 18px;
+}
+
+.feature-card p {
+  color: #65748b;
+
+  line-height: 1.55;
+
+  margin: 0 0 18px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.feature-button {
+  padding: 10px 16px;
+
+  background: white;
+
+  color: #111827;
+
+  border: 1px solid #dce2ea;
+
+  border-radius: 10px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.feature-button:hover {
+  border-color: #e91e63;
+
+  color: #e91e63;
+
+  background: #fff6f9;
+}
+
+/* ================================
+   LOCATION MESSAGE
+================================ */
+
+.location-message {
+  margin-top: 12px;
+
+  padding: 10px 12px;
+
+  background: #fff0f5;
+
+  border: 1px solid #f4cad8;
+
+  border-radius: 9px;
+
+  color: #8b1e3f;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+}
+
+/* ================================
+   SAFETY RESOURCES
+================================ */
+
+.resources-section {
+  padding: 32px;
+
+  background: linear-gradient(
+    135deg,
+    #fff5f8,
+    #fffafd
+  );
+
+  border: 1px solid #f2ccd9;
+
+  border-radius: 22px;
+
+  scroll-margin-top: 30px;
+}
+
+.resources-header {
+  margin-bottom: 25px;
+}
+
+.resources-header h2 {
+  margin: 5px 0 8px;
+
+  color: #5b1028;
+
+  font-size: 25px;
+}
+
+.resources-header p {
+  margin: 0;
+
+  color: #65748b;
+}
+
+.resources-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+/* Individual resource */
+
+.resource-card {
+  display: flex;
+
+  gap: 16px;
+
+  padding: 20px;
+
+  background: white;
+
+  border: 1px solid #eadde3;
+
+  border-radius: 16px;
+
+  transition: all 0.2s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(190, 24, 93, 0.06);
+}
+
+.resource-icon {
+  min-width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff0f5;
+
+  border-radius: 13px;
+
+  font-size: 22px;
+}
+
+.resource-card h3 {
+  margin: 0 0 8px;
+
+  color: #5b1028;
+
+  font-size: 17px;
+}
+
+.resource-card p {
+  margin: 0;
+
+  color: #65748b;
+
+  line-height: 1.55;
+
+  font-size: 14px;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+  .safety-center {
+    padding: 25px 15px 45px;
+  }
+
+  /* Header */
+
+  .safety-header {
+    align-items: flex-start;
+  }
+
+  .safety-header h2 {
+    font-size: 26px;
+  }
+
+  .safety-header p {
+    font-size: 14px;
+  }
+
+  .safety-header-icon {
+    width: 52px;
+    height: 52px;
+
+    font-size: 26px;
+  }
+
+  /* SOS */
+
+  .sos-card {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 22px;
+  }
+
+  .sos-button {
+    width: 100%;
+  }
+
+  /* Emergency services */
+
+  .emergency-services {
+    grid-template-columns: 1fr;
+  }
+
+  /* Feature cards */
+
+  .safety-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    min-height: auto;
+  }
+
+  /* Resources */
+
+  .resources-section {
+    padding: 22px 17px;
+  }
+
+  .resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-card {
+    padding: 17px;
+  }
+}
