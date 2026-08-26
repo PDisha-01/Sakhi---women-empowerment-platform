@@ -12,11 +12,21 @@ const mentorRoutes = require("./src/routes/mentor.routes");
 
 const app = express();
 
-const PORT = 5000;
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://sakhi-women-empowerment-platform-0.vercel.app"
+];
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true
   })
 );
 
@@ -31,8 +41,19 @@ app.use("/api/jobs", jobRoutes);
 app.use("/api/freelancing", freelanceRoutes);
 app.use("/api/mentors", mentorRoutes);
 
-app.listen(PORT, () => {
-  console.log(
-    `Sakhi server running on http://localhost:${PORT}`
-  );
+app.get("/", (req, res) => {
+  res.json({
+    message: "Sakhi backend is running",
+    status: "OK"
+  });
 });
+
+module.exports = app;
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+
+  app.listen(PORT, () => {
+    console.log(`Sakhi server running on port ${PORT}`);
+  });
+}
