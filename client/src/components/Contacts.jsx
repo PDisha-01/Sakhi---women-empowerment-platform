@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://sakhi-women-empowerment-platform-tczc-66owadqlq.vercel.app";
 
 function Contacts() {
   const [contacts, setContacts] = useState([]);

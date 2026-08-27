@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./CareerDashboard.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://sakhi-women-empowerment-platform-tczc-66owadqlq.vercel.app";
 
 function CareerDashboard() {
   const [activeSection, setActiveSection] = useState("overview");
