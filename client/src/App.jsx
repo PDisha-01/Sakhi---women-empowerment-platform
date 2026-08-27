@@ -5,6 +5,7 @@ import Contacts from "./components/Contacts";
 import CareerDashboard from "./components/CareerDashboard";
 import EntrepreneurshipDashboard from "./components/EntrepreneurshipDashboard";
 import FinalDashboard from "./components/FinalDashboard";
+import Footer from "./components/Footer";
 
 const API_URL = "https://sakhi-women-empowerment-platform-tc.vercel.app";
 
@@ -634,7 +635,7 @@ function App() {
   </section>
 
 </main>
-
+<Footer />
       </div>
     );
   }
