@@ -6,7 +6,7 @@ import CareerDashboard from "./components/CareerDashboard";
 import EntrepreneurshipDashboard from "./components/EntrepreneurshipDashboard";
 import FinalDashboard from "./components/FinalDashboard";
 
-const API_URL = "https://sakhi-women-empowerment-platform-tczc-66owadqlq.vercel.app";
+const API_URL = "https://sakhi-women-empowerment-platform-tc.vercel.app";
 
 function App() {
   const [page, setPage] = useState("login");
