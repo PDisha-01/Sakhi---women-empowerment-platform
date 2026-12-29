@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./App.css";
+import "./sakhiTheme.css";
 import {
   api,
   clearToken,
@@ -12,10 +13,21 @@ import Contacts from "./components/Contacts";
 import CareerDashboard from "./components/CareerDashboard";
 import EntrepreneurshipDashboard from "./components/EntrepreneurshipDashboard";
 import FinalDashboard from "./components/FinalDashboard";
+import RightsHub from "./components/RightsHub";
 import Footer from "./components/Footer";
 import Toast from "./components/Toast";
+import SakhiLogo from "./components/SakhiLogo";
+import FakeCallModal from "./components/FakeCallModal";
+import QuickCompanion from "./components/QuickCompanion";
 
-const APP_PAGES = ["dashboard", "safety", "contacts", "career", "entrepreneurship"];
+const APP_PAGES = [
+  "dashboard",
+  "safety",
+  "contacts",
+  "rights",
+  "career",
+  "entrepreneurship",
+];
 
 function getInitialAppPage() {
   const hash = window.location.hash.replace(/^#/, "").trim().toLowerCase();
@@ -30,6 +42,11 @@ function App() {
   const [loading, setLoading] = useState(false);
 
   const [toasts, setToasts] = useState([]);
+
+  // Discreet Fake Call state
+  const [fakeCallOpen, setFakeCallOpen] = useState(false);
+  const [fakeCallerName, setFakeCallerName] = useState("Maa");
+  const fakeCallTimerRef = useRef(null);
 
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileLoading, setProfileLoading] = useState(false);
@@ -47,6 +64,30 @@ function App() {
     password: "",
     phone: "",
   });
+
+  const triggerFakeCall = useCallback((caller = "Maa", delayMs = 0) => {
+    setFakeCallerName(caller);
+    if (fakeCallTimerRef.current) {
+      clearTimeout(fakeCallTimerRef.current);
+      fakeCallTimerRef.current = null;
+    }
+
+    if (delayMs > 0) {
+      fakeCallTimerRef.current = setTimeout(() => {
+        setFakeCallOpen(true);
+      }, delayMs);
+    } else {
+      setFakeCallOpen(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (fakeCallTimerRef.current) {
+        clearTimeout(fakeCallTimerRef.current);
+      }
+    };
+  }, []);
 
   const dismissToast = useCallback((id) => {
     setToasts((prev) => prev.filter((item) => item.id !== id));
@@ -68,6 +109,7 @@ function App() {
     setPage(nextPage);
     if (APP_PAGES.includes(nextPage)) {
       window.location.hash = nextPage;
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname);
     }
@@ -125,12 +167,10 @@ function App() {
     };
   }, []);
 
-  // Sync browser back/forward hash navigation
   useEffect(() => {
     function handleHashChange() {
       if (!user) return;
-      const hashPage = getInitialAppPage();
-      setPage(hashPage);
+      setPage(getInitialAppPage());
     }
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
@@ -152,7 +192,7 @@ function App() {
       setUser(data.user);
       setLoginData({ email: "", password: "" });
       navigate(getInitialAppPage());
-      notify(`Welcome back, ${data.user.name}!`, "success");
+      notify(`Namaste, ${data.user.name}!`, "success");
     } catch (error) {
       setMessage(error.message || "Login failed");
     } finally {
@@ -181,12 +221,11 @@ function App() {
 
       setRegisterData({ name: "", email: "", password: "", phone: "" });
 
-      // Auto sign-in if token is returned
       if (data.token && data.user) {
         setToken(data.token);
         setUser(data.user);
         navigate("dashboard");
-        notify(`Welcome to Sakhi, ${data.user.name}! 🌸`, "success");
+        notify(`Welcome to Sakhi, ${data.user.name}!`, "success");
       } else {
         setMessage("Account created successfully. Please sign in.");
         setLoginData({ email: payload.email, password: "" });
@@ -254,12 +293,12 @@ function App() {
 
   if (booting) {
     return (
-      <div className="auth-page" style={{ display: "grid", placeItems: "center" }}>
-        <div style={{ textAlign: "center", color: "#5b1028" }}>
-          <div className="brand-icon large" style={{ margin: "0 auto 14px" }}>
-            S
-          </div>
-          <p style={{ fontWeight: 600 }}>Loading your Sakhi workspace...</p>
+      <div className="sakhi-landing" style={{ display: "grid", placeItems: "center" }}>
+        <div style={{ textAlign: "center", color: "var(--sakhi-plum)" }}>
+          <SakhiLogo size={64} variant="dark" />
+          <p style={{ fontWeight: 700, marginTop: "14px", fontFamily: "var(--font-display)" }}>
+            Opening your Sakhi space...
+          </p>
         </div>
       </div>
     );
@@ -274,23 +313,32 @@ function App() {
             style={{ cursor: "pointer" }}
             onClick={() => navigate("dashboard")}
           >
-            <div className="brand-icon">S</div>
+            <SakhiLogo size={40} variant="dark" />
             <div>
-              <div className="brand-name">Sakhi</div>
-              <div className="brand-tagline">Empower. Connect. Protect.</div>
+              <div className="brand-name">Sakhi · सखी</div>
+              <div className="brand-tagline">Your Trusted Companion</div>
             </div>
           </div>
 
-          <button className="logout-button" onClick={() => logout("Signed out safely.")}>
-            Logout
-          </button>
+          <div className="navbar-right">
+            <a href="tel:181" className="nav-helpline-chip">
+              ☎ 181 Women Helpline
+            </a>
+            <button
+              className="logout-button"
+              onClick={() => logout("Signed out safely.")}
+            >
+              Logout
+            </button>
+          </div>
         </nav>
 
         <main className="dashboard-layout">
           <aside className="sidebar">
             <div className="sidebar-logo">
               <div>
-                <strong>{user.name?.split(" ")[0] || "Welcome"}</strong>
+                <strong>Namaste, {user.name?.split(" ")[0] || "Sakhi"}</strong>
+                <span className="sidebar-subtitle">Your Safe Space</span>
               </div>
             </div>
 
@@ -307,16 +355,24 @@ function App() {
                 className={page === "safety" ? "active" : ""}
                 onClick={() => navigate("safety")}
               >
-                <span>🛡</span>
-                <span>Safety Hub</span>
+                <span>🛡️</span>
+                <span>Safety &amp; SOS</span>
               </button>
 
               <button
                 className={page === "contacts" ? "active" : ""}
                 onClick={() => navigate("contacts")}
               >
-                <span>☎</span>
-                <span>Emergency Contacts</span>
+                <span>☎️</span>
+                <span>Trusted Contacts</span>
+              </button>
+
+              <button
+                className={page === "rights" ? "active" : ""}
+                onClick={() => navigate("rights")}
+              >
+                <span>⚖️</span>
+                <span>Know Your Rights</span>
               </button>
 
               <button
@@ -324,7 +380,7 @@ function App() {
                 onClick={() => navigate("career")}
               >
                 <span>💼</span>
-                <span>Career</span>
+                <span>Career &amp; Mentors</span>
               </button>
 
               <button
@@ -334,6 +390,11 @@ function App() {
                 <span>🚀</span>
                 <span>Entrepreneurship</span>
               </button>
+            </div>
+
+            <div className="sidebar-footer-tip">
+              Need immediate help anywhere in India?
+              <a href="tel:112">Dial 112 · 24×7 Emergency →</a>
             </div>
           </aside>
 
@@ -407,10 +468,16 @@ function App() {
                     </div>
                   </form>
 
-                  <hr style={{ border: "none", borderTop: "1px solid #f4d6e1", margin: "20px 0" }} />
+                  <hr
+                    style={{
+                      border: "none",
+                      borderTop: "1px solid var(--sakhi-border)",
+                      margin: "20px 0",
+                    }}
+                  />
 
                   <form className="profile-form" onSubmit={handleChangePassword}>
-                    <strong style={{ fontSize: "14px", color: "#5b1028" }}>
+                    <strong style={{ fontSize: "14px", color: "var(--sakhi-plum)" }}>
                       Change Password
                     </strong>
                     <div className="input-group">
@@ -463,17 +530,26 @@ function App() {
                 user={user}
                 onOpenSafety={() => navigate("safety")}
                 onOpenContacts={() => navigate("contacts")}
+                onOpenRights={() => navigate("rights")}
                 onOpenCareer={() => navigate("career")}
                 onOpenEntrepreneurship={() => navigate("entrepreneurship")}
+                onTriggerFakeCall={triggerFakeCall}
                 onEditProfile={startEditProfile}
               />
             ) : page === "safety" ? (
               <SafetyCenter
                 onOpenContacts={() => navigate("contacts")}
+                onOpenRights={() => navigate("rights")}
+                onTriggerFakeCall={triggerFakeCall}
                 notify={notify}
               />
             ) : page === "contacts" ? (
               <Contacts notify={notify} />
+            ) : page === "rights" ? (
+              <RightsHub
+                onOpenSafety={() => navigate("safety")}
+                onTriggerFakeCall={() => triggerFakeCall("Maa", 0)}
+              />
             ) : page === "career" ? (
               <CareerDashboard notify={notify} />
             ) : page === "entrepreneurship" ? (
@@ -483,55 +559,144 @@ function App() {
         </main>
 
         <Footer onNavigate={navigate} />
+
+        {/* Mobile Thumb-Friendly Bottom Nav */}
+        <nav className="sakhi-mobile-nav" aria-label="Mobile navigation">
+          <button
+            className={page === "dashboard" ? "active" : ""}
+            onClick={() => navigate("dashboard")}
+          >
+            <span>⌂</span>
+            <span>Home</span>
+          </button>
+          <button
+            className={page === "safety" ? "active" : ""}
+            onClick={() => navigate("safety")}
+          >
+            <span>🛡️</span>
+            <span>SOS</span>
+          </button>
+          <button
+            className={page === "rights" ? "active" : ""}
+            onClick={() => navigate("rights")}
+          >
+            <span>⚖️</span>
+            <span>Rights</span>
+          </button>
+          <button
+            className={page === "career" ? "active" : ""}
+            onClick={() => navigate("career")}
+          >
+            <span>💼</span>
+            <span>Career</span>
+          </button>
+          <button
+            className={page === "contacts" ? "active" : ""}
+            onClick={() => navigate("contacts")}
+          >
+            <span>☎️</span>
+            <span>Contacts</span>
+          </button>
+        </nav>
+
+        <QuickCompanion
+          onOpenSafety={() => navigate("safety")}
+          onTriggerFakeCall={() => triggerFakeCall("Maa", 0)}
+        />
+        <FakeCallModal
+          open={fakeCallOpen}
+          callerName={fakeCallerName}
+          onClose={() => setFakeCallOpen(false)}
+        />
         <Toast toasts={toasts} onDismiss={dismissToast} />
       </div>
     );
   }
 
+  /* PUBLIC LANDING + AUTH EXPERIENCE */
   return (
-    <div className="auth-page">
-      <div className="auth-decoration decoration-one" />
-      <div className="auth-decoration decoration-two" />
+    <div className="sakhi-landing">
+      {/* Instant Public Helplines — accessible WITHOUT signing in */}
+      <div className="sakhi-public-helpline-strip">
+        <span>Need help right now? Free 24×7 India Helplines:</span>
+        <a href="tel:112">🚨 112 Emergency</a>
+        <a href="tel:181">🤝 181 Women</a>
+        <a href="tel:1091">👮‍♀️ 1091 Police</a>
+        <a href="tel:1930">💻 1930 Cyber</a>
+        <a href="tel:14416">💚 14416 Mental Health</a>
+      </div>
 
-      <main className="auth-container">
-        <section className="brand-panel">
-          <div className="brand-large">
-            <div className="brand-icon large">S</div>
-            <h1>Sakhi</h1>
-            <p>Empower. Connect. Protect.</p>
+      <main className="sakhi-landing-grid">
+        {/* BRAND & MISSION PANEL */}
+        <section className="sakhi-hero-panel">
+          <div className="sakhi-hero-brand">
+            <SakhiLogo size={56} variant="light" />
+            <div>
+              <h1>Sakhi</h1>
+              <span>सखी · Your Trusted Companion</span>
+            </div>
           </div>
 
-          <div className="brand-message">
-            <h2>
-              A safer digital space,
-              <br />
-              designed for women.
-            </h2>
-            <p>
-              Sakhi brings personal safety, emergency SOS, career discovery,
-              freelancing, mentorship, and entrepreneurship together in one place.
-            </p>
+          <span className="sakhi-hero-eyebrow">Safety · Rights · Growth · Sisterhood</span>
+
+          <h2>
+            Fearless by day.
+            <br />
+            Protected by night.
+          </h2>
+
+          <p>
+            In Sanskrit, <em>Sakhi</em> means the friend who walks beside you.
+            Carry live SOS alerts, a discreet fake call, simplified Indian legal
+            rights, remote jobs, and real mentors — all inside one calm space.
+          </p>
+
+          <div className="sakhi-pillars">
+            <div className="sakhi-pillar">
+              <strong>🛡️ Live SOS &amp; Fake Call</strong>
+              <span>GPS alerts via Call, SMS &amp; WhatsApp</span>
+            </div>
+            <div className="sakhi-pillar">
+              <strong>⚖️ Know Your Rights</strong>
+              <span>Zero FIR, POSH Act &amp; free legal aid</span>
+            </div>
+            <div className="sakhi-pillar">
+              <strong>💼 Career &amp; Freelancing</strong>
+              <span>Verified roles &amp; flexible remote gigs</span>
+            </div>
+            <div className="sakhi-pillar">
+              <strong>🤝 1-on-1 Mentorship</strong>
+              <span>Book guidance with women leaders</span>
+            </div>
           </div>
 
-          <div className="brand-points">
-            <span>✓ Safe</span>
-            <span>✓ Supportive</span>
-            <span>✓ Empowering</span>
+          <div className="sakhi-hero-try">
+            <button
+              type="button"
+              className="sakhi-ghost-btn"
+              onClick={() => triggerFakeCall("Maa", 0)}
+            >
+              📞 Try Discreet Fake Call
+            </button>
+            <a href="tel:181" className="sakhi-ghost-btn">
+              ☎ Dial 181 Women Helpline
+            </a>
           </div>
         </section>
 
-        <section className="auth-card">
+        {/* AUTH CARD */}
+        <section className="sakhi-auth-box">
           <div className="auth-header">
             <span className="eyebrow">
-              {page === "login" ? "WELCOME BACK" : "JOIN SAKHI"}
+              {page === "login" ? "WELCOME BACK" : "JOIN THE SISTERHOOD"}
             </span>
             <h2>
-              {page === "login" ? "Sign in to your account" : "Create your account"}
+              {page === "login" ? "Sign in to Sakhi" : "Create your safe space"}
             </h2>
             <p>
               {page === "login"
-                ? "Continue your Sakhi journey."
-                : "Create your safe space with Sakhi."}
+                ? "Your safety network, rights guide, and career hub await."
+                : "Free forever. Built with care for women across India."}
             </p>
           </div>
 
@@ -564,7 +729,7 @@ function App() {
               {message && <div className="message">{message}</div>}
 
               <button type="submit" className="primary-button" disabled={loading}>
-                {loading ? "Signing in..." : "Sign In"}
+                {loading ? "Signing in..." : "Sign In to Sakhi"}
               </button>
             </form>
           ) : (
@@ -622,7 +787,7 @@ function App() {
               {message && <div className="message">{message}</div>}
 
               <button type="submit" className="primary-button" disabled={loading}>
-                {loading ? "Creating account..." : "Create Account"}
+                {loading ? "Creating account..." : "Create Free Account"}
               </button>
             </form>
           )}
@@ -630,31 +795,26 @@ function App() {
           <div className="auth-switch">
             {page === "login" ? (
               <>
-                Don&apos;t have an account?{" "}
-                <button
-                  onClick={() => {
-                    navigate("register");
-                  }}
-                >
-                  Create one
+                New to Sakhi?{" "}
+                <button onClick={() => navigate("register")}>
+                  Create your space
                 </button>
               </>
             ) : (
               <>
-                Already have an account?{" "}
-                <button
-                  onClick={() => {
-                    navigate("login");
-                  }}
-                >
-                  Sign in
-                </button>
+                Already part of Sakhi?{" "}
+                <button onClick={() => navigate("login")}>Sign in</button>
               </>
             )}
           </div>
         </section>
       </main>
 
+      <FakeCallModal
+        open={fakeCallOpen}
+        callerName={fakeCallerName}
+        onClose={() => setFakeCallOpen(false)}
+      />
       <Toast toasts={toasts} onDismiss={dismissToast} />
     </div>
   );

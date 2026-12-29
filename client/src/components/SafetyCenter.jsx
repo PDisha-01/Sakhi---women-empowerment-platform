@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
+import { INDIAN_HELPLINES } from "../data/sakhiData";
 import ConfirmModal from "./ConfirmModal";
 import "./SafetyCenter.css";
 
@@ -33,7 +34,7 @@ function formatDateTime(value) {
   });
 }
 
-function SafetyCenter({ onOpenContacts, notify }) {
+function SafetyCenter({ onOpenContacts, onOpenRights, onTriggerFakeCall, notify }) {
   const [locationMessage, setLocationMessage] = useState("");
   const [events, setEvents] = useState([]);
   const [eventsLoading, setEventsLoading] = useState(true);
@@ -42,6 +43,7 @@ function SafetyCenter({ onOpenContacts, notify }) {
   const [resolvingId, setResolvingId] = useState(null);
   const [confirmSosOpen, setConfirmSosOpen] = useState(false);
   const [lastAlert, setLastAlert] = useState(null);
+  const [fakeCaller, setFakeCaller] = useState("Maa");
 
   const loadEvents = useCallback(async () => {
     try {
@@ -334,35 +336,81 @@ function SafetyCenter({ onOpenContacts, notify }) {
         </section>
       )}
 
+      {/* DISCREET FAKE CALL TOOL */}
+      <section className="alert-dispatch-card" style={{ borderColor: "#d9bfa8", background: "linear-gradient(135deg, #fffdf9, #f7efe5)" }}>
+        <div className="alert-dispatch-header">
+          <div>
+            <span className="safety-eyebrow">DISCREET EXIT TOOL</span>
+            <h3>Need a polite reason to leave?</h3>
+          </div>
+          <span className="maps-chip" style={{ background: "#e6f4f0", color: "#1b6b5a", borderColor: "#9dd1c4" }}>
+            Private &amp; Instant
+          </span>
+        </div>
+        <p style={{ margin: "0 0 14px", color: "#6c525f", fontSize: "14px", lineHeight: 1.55 }}>
+          Trigger a realistic incoming call screen when you feel uncomfortable in a
+          cab, street, or gathering. Works offline — zero alerts sent.
+        </p>
+        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
+          <select
+            aria-label="Choose fake caller"
+            value={fakeCaller}
+            onChange={(e) => setFakeCaller(e.target.value)}
+            style={{
+              padding: "10px 14px",
+              borderRadius: "11px",
+              border: "1px solid #d9bfa8",
+              background: "#fffdf9",
+              color: "#3d1029",
+              fontWeight: 600,
+              fontSize: "14px",
+            }}
+          >
+            <option value="Maa">Caller: Maa</option>
+            <option value="Didi">Caller: Didi</option>
+            <option value="Papa">Caller: Papa</option>
+            <option value="Office Manager">Caller: Office Manager</option>
+          </select>
+
+          <button
+            type="button"
+            className="sakhi-btn-primary"
+            onClick={() => onTriggerFakeCall?.(fakeCaller, 0)}
+          >
+            📞 Ring Now
+          </button>
+          <button
+            type="button"
+            className="sakhi-btn-secondary"
+            onClick={() => {
+              notify?.(`Fake call from ${fakeCaller} scheduled in 5 seconds.`, "info");
+              onTriggerFakeCall?.(fakeCaller, 5000);
+            }}
+          >
+            ⏱ Ring in 5s
+          </button>
+        </div>
+      </section>
+
       {/* QUICK HELP */}
       <section className="quick-help">
-        <span className="safety-eyebrow">QUICK HELP</span>
-        <h2>Emergency Services</h2>
+        <span className="safety-eyebrow">VERIFIED 24×7 HELPLINES</span>
+        <h2>Emergency &amp; Support Numbers</h2>
 
-        <div className="emergency-services">
-          <a href="tel:112" className="service-card">
-            <div className="service-icon">🚨</div>
-            <div>
-              <strong>Emergency</strong>
-              <span>112</span>
-            </div>
-          </a>
-
-          <a href="tel:100" className="service-card">
-            <div className="service-icon">👮</div>
-            <div>
-              <strong>Police</strong>
-              <span>100</span>
-            </div>
-          </a>
-
-          <a href="tel:108" className="service-card">
-            <div className="service-icon">🚑</div>
-            <div>
-              <strong>Ambulance</strong>
-              <span>108</span>
-            </div>
-          </a>
+        <div className="emergency-services" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))" }}>
+          {INDIAN_HELPLINES.map((line) => (
+            <a
+              key={line.number}
+              href={`tel:${line.number}`}
+              className="service-card"
+            >
+              <div className="service-icon">{line.icon}</div>
+              <div>
+                <strong>{line.label}</strong>
+                <span>{line.number}</span>
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 
@@ -396,13 +444,18 @@ function SafetyCenter({ onOpenContacts, notify }) {
         </div>
 
         <div className="feature-card">
-          <div className="feature-icon">📖</div>
-          <h3>Safety Resources</h3>
+          <div className="feature-icon">⚖️</div>
+          <h3>Know Your Rights</h3>
           <p>
-            Learn practical safety tips and calm emergency preparedness steps.
+            Zero FIR, POSH Act, night-arrest protection, cyber reporting, and
+            interactive safety checklists.
           </p>
-          <button type="button" className="feature-button" onClick={scrollToResources}>
-            View Resources
+          <button
+            type="button"
+            className="feature-button"
+            onClick={onOpenRights || scrollToResources}
+          >
+            Open Rights Hub
           </button>
         </div>
       </section>

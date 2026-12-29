@@ -1,0 +1,143 @@
+.fake-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 64px 28px 54px;
+  color: #ffffff;
+  background: radial-gradient(circle at 50% 25%, #3a2335 0%, #140d13 70%, #0b070a 100%);
+  text-align: center;
+}
+
+.fake-call-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.fake-call-badge {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.fake-call-avatar {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c84b31, #b83b66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.08);
+  animation: fake-call-pulse 1.8s ease-in-out infinite;
+  margin: 12px 0 6px;
+}
+
+.fake-call-avatar.connected {
+  animation: none;
+  background: linear-gradient(135deg, #1b6b5a, #2c927d);
+}
+
+@keyframes fake-call-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 26px rgba(255, 255, 255, 0.02);
+  }
+}
+
+.fake-call-top h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fake-call-top p {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.fake-call-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 78px);
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.fake-call-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+.fake-call-icon-btn span {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.fake-call-actions {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+
+.fake-call-action-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.fake-call-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.fake-call-btn.accept {
+  background: #16a34a;
+}
+
+.fake-call-btn.decline {
+  background: #dc2626;
+}
+
+.fake-call-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}

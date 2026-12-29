@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
+import { EMPOWERING_QUOTES } from "../data/sakhiData";
 import "./FinalDashboard.css";
 
 function getGreeting() {
@@ -14,11 +15,14 @@ function FinalDashboard({
   onOpenSafety,
   onOpenContacts,
   onOpenCareer,
+  onOpenRights,
   onOpenEntrepreneurship,
+  onTriggerFakeCall,
   onEditProfile,
 }) {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
+  const quote = EMPOWERING_QUOTES[new Date().getDate() % EMPOWERING_QUOTES.length];
 
   useEffect(() => {
     let active = true;
@@ -72,20 +76,20 @@ function FinalDashboard({
       action: onOpenCareer,
     },
     {
+      icon: "⚖️",
+      title: "Rights & Checklists",
+      description: "Know Indian women's laws, helplines & travel safety steps.",
+      button: "Know Your Rights",
+      className: "rural",
+      action: onOpenRights || onOpenContacts,
+    },
+    {
       icon: "🚀",
       title: "Entrepreneurship",
       description: "Explore business ideas, funding schemes, and guides.",
       button: "Explore Business",
       className: "business",
       action: onOpenEntrepreneurship,
-    },
-    {
-      icon: "☎️",
-      title: "Emergency Contacts",
-      description: "Manage trusted contacts notified during an SOS alert.",
-      button: "Manage Contacts",
-      className: "rural",
-      action: onOpenContacts,
     },
   ];
 
@@ -107,14 +111,27 @@ function FinalDashboard({
       {/* HEADER */}
       <section className="final-welcome-card">
         <div className="final-welcome-content">
-          <span className="final-eyebrow">YOUR SAKHI JOURNEY</span>
+          <span className="final-eyebrow">नमस्ते · YOUR SAKHI COMPANION</span>
           <h1>
-            {getGreeting()}, {userName} 👋
+            {getGreeting()}, {userName}
           </h1>
           <p>
-            Welcome back to your personal Sakhi space. Track your safety
-            readiness, discover verified opportunities, and grow with mentors.
+            “{quote.text}” <strong style={{ color: "inherit", opacity: 0.9 }}>— {quote.author}</strong>
           </p>
+          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "18px" }}>
+            <button type="button" className="sakhi-btn-primary" onClick={onOpenSafety}>
+              🛡️ Safety &amp; SOS
+            </button>
+            {onTriggerFakeCall && (
+              <button
+                type="button"
+                className="sakhi-btn-secondary"
+                onClick={() => onTriggerFakeCall("Maa", 0)}
+              >
+                📞 Discreet Fake Call
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="final-profile-circle">

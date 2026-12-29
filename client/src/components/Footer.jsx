@@ -1,3 +1,4 @@
+import SakhiLogo from "./SakhiLogo";
 import "./Footer.css";
 
 function Footer({ onNavigate }) {
@@ -13,29 +14,29 @@ function Footer({ onNavigate }) {
     <footer className="sakhi-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <div className="footer-logo">S</div>
+          <SakhiLogo size={42} variant="light" />
           <div>
-            <h3>Sakhi</h3>
-            <p>Empower. Connect. Protect.</p>
+            <h3>Sakhi · सखी</h3>
+            <p>Your Trusted Companion</p>
           </div>
         </div>
 
         <div className="footer-description">
           <p>
-            A unified digital platform designed to support women&apos;s safety,
-            career opportunities, mentorship, and entrepreneurship.
+            Built so every woman has safety, legal awareness, financial
+            independence, and sisterhood in one calm, reliable space.
           </p>
         </div>
 
         <div className="footer-links">
           <a href="#safety" onClick={(e) => handleNav(e, "safety")}>
-            Safety
+            Safety &amp; SOS
           </a>
-          <a href="#contacts" onClick={(e) => handleNav(e, "contacts")}>
-            Contacts
+          <a href="#rights" onClick={(e) => handleNav(e, "rights")}>
+            Know Your Rights
           </a>
           <a href="#career" onClick={(e) => handleNav(e, "career")}>
-            Career &amp; Mentorship
+            Career &amp; Mentors
           </a>
           <a href="#entrepreneurship" onClick={(e) => handleNav(e, "entrepreneurship")}>
             Entrepreneurship
@@ -44,8 +45,8 @@ function Footer({ onNavigate }) {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Sakhi. All rights reserved.</span>
-        <span>Built for women&apos;s empowerment.</span>
+        <span>© {new Date().getFullYear()} Sakhi (सखी). All rights reserved.</span>
+        <span>Emergency: 112 · Women Helpline: 181 · Cyber Crime: 1930</span>
       </div>
     </footer>
   );
