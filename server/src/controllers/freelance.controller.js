@@ -1,70 +1,48 @@
-
 const freelanceService = require("../services/freelance.service");
+const { asyncHandler, parsePositiveInt } = require("../lib/errors");
 
-async function getFreelanceOpportunities(req, res) {
-  try {
-    const {
-      category,
-      location,
-      workType,
-    } = req.query;
+const getFreelanceOpportunities = asyncHandler(async (req, res) => {
+  const result = await freelanceService.getFreelanceOpportunities(req.query);
 
-    const opportunities =
-      await freelanceService.getFreelanceOpportunities({
-        category,
-        location,
-        workType,
-      });
+  return res.status(200).json({
+    success: true,
+    ...result,
+  });
+});
 
-    return res.status(200).json({
-      success: true,
-      opportunities,
-    });
-  } catch (error) {
-    console.error("=================================");
-    console.error("FREELANCE API ERROR");
-    console.error(error);
-    console.error("=================================");
+const getFreelanceOpportunityById = asyncHandler(async (req, res) => {
+  const id = parsePositiveInt(req.params.id, "opportunity ID");
+  const opportunity = await freelanceService.getFreelanceOpportunityById(id);
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch freelance opportunities",
-      error: error.message,
-    });
-  }
-}
+  return res.status(200).json({
+    success: true,
+    opportunity,
+  });
+});
 
-async function getFreelanceOpportunityById(req, res) {
-  try {
-    const { id } = req.params;
+const createFreelanceOpportunity = asyncHandler(async (req, res) => {
+  const opportunity = await freelanceService.createFreelanceOpportunity(req.body);
 
-    const opportunity =
-      await freelanceService.getFreelanceOpportunityById(id);
+  return res.status(201).json({
+    success: true,
+    message: "Freelance opportunity created successfully",
+    opportunity,
+  });
+});
 
-    if (!opportunity) {
-      return res.status(404).json({
-        success: false,
-        message: "Freelance opportunity not found",
-      });
-    }
+const deleteFreelanceOpportunity = asyncHandler(async (req, res) => {
+  const id = parsePositiveInt(req.params.id, "opportunity ID");
+  await freelanceService.deleteFreelanceOpportunity(id);
 
-    return res.status(200).json({
-      success: true,
-      opportunity,
-    });
-  } catch (error) {
-    console.error("Get freelance opportunity error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch freelance opportunity",
-      error: error.message,
-    });
-  }
-}
+  return res.status(200).json({
+    success: true,
+    message: "Freelance opportunity deleted successfully",
+  });
+});
 
 module.exports = {
   getFreelanceOpportunities,
   getFreelanceOpportunityById,
+  createFreelanceOpportunity,
+  deleteFreelanceOpportunity,
 };
-

@@ -4,12 +4,6 @@ import "./EntrepreneurshipDashboard.css";
 function EntrepreneurshipDashboard() {
   const [activeSection, setActiveSection] = useState("overview");
   const [selectedBusinessIdea, setSelectedBusinessIdea] = useState(null);
-  const [dashboardStats, setDashboardStats] = useState({
-  opportunities: 12,
-  skillsCompleted: 4,
-  savedResources: 6,
-  applications: 3,
-});
 
   const [startupStep, setStartupStep] = useState(1);
   const [fundingType, setFundingType] = useState(null);

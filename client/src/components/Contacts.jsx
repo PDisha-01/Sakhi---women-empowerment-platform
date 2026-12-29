@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../api/client";
+import ConfirmModal from "./ConfirmModal";
 
-const API_URL = "https://sakhi-women-empowerment-platform-tczc-66owadqlq.vercel.app";
-
-function Contacts() {
+function Contacts({ notify }) {
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-
   const [showForm, setShowForm] = useState(false);
   const [editingContact, setEditingContact] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -19,57 +19,44 @@ function Contacts() {
     isPrimary: false,
   });
 
-  const token = localStorage.getItem("sakhi_token");
-
-  // ==========================================
-  // LOAD CONTACTS
-  // ==========================================
-
-  async function loadContacts() {
+  const loadContacts = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
-
-      if (!token) {
-        setError("Please login again.");
-        return;
-      }
-
-      const response = await fetch(`${API_URL}/api/contacts`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to fetch emergency contacts"
-        );
-      }
-
+      const data = await api.getContacts();
       setContacts(data.contacts || []);
     } catch (err) {
-      console.error("Load contacts error:", err);
-      setError(err.message);
+      setError(err.message || "Unable to fetch emergency contacts");
     } finally {
       setLoading(false);
     }
-  }
-
-  useEffect(() => {
-    loadContacts();
   }, []);
 
-  // ==========================================
-  // FORM HANDLING
-  // ==========================================
+  useEffect(() => {
+    let active = true;
+    async function init() {
+      try {
+        const data = await api.getContacts();
+        if (active) {
+          setContacts(data.contacts || []);
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message || "Unable to fetch emergency contacts");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    init();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
-
     setFormData((previous) => ({
       ...previous,
       [name]: type === "checkbox" ? checked : value,
@@ -78,193 +65,104 @@ function Contacts() {
 
   function openAddForm() {
     setEditingContact(null);
-
-    setFormData({
-      name: "",
-      phone: "",
-      relationship: "",
-      isPrimary: false,
-    });
-
+    setFormData({ name: "", phone: "", relationship: "", isPrimary: false });
     setError("");
-    setMessage("");
     setShowForm(true);
   }
 
   function openEditForm(contact) {
     setEditingContact(contact);
-
     setFormData({
       name: contact.name || "",
       phone: contact.phone || "",
       relationship: contact.relationship || "",
       isPrimary: contact.isPrimary || false,
     });
-
     setError("");
-    setMessage("");
     setShowForm(true);
   }
 
   function closeForm() {
     setShowForm(false);
     setEditingContact(null);
-
-    setFormData({
-      name: "",
-      phone: "",
-      relationship: "",
-      isPrimary: false,
-    });
+    setFormData({ name: "", phone: "", relationship: "", isPrimary: false });
   }
-
-  // ==========================================
-  // ADD / UPDATE CONTACT
-  // ==========================================
 
   async function handleSubmit(event) {
     event.preventDefault();
-
     setError("");
-    setMessage("");
 
-    if (!formData.name.trim()) {
-      setError("Please enter the contact name.");
+    const trimmedName = formData.name.trim();
+    if (trimmedName.length < 2) {
+      setError("Contact name must contain at least 2 characters.");
       return;
     }
 
-    if (!/^[0-9]{10}$/.test(formData.phone)) {
+    if (!/^[0-9]{10}$/.test(formData.phone.trim())) {
       setError("Phone number must contain exactly 10 digits.");
       return;
     }
 
+    const payload = {
+      name: trimmedName,
+      phone: formData.phone.trim(),
+      relationship: formData.relationship.trim() || null,
+      isPrimary: formData.isPrimary,
+    };
+
     try {
       setSaving(true);
-
-      const url = editingContact
-        ? `${API_URL}/api/contacts/${editingContact.id}`
-        : `${API_URL}/api/contacts`;
-
-      const method = editingContact ? "PUT" : "POST";
-
-      const response = await fetch(url, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          phone: formData.phone,
-          relationship: formData.relationship.trim(),
-          isPrimary: formData.isPrimary,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to save emergency contact"
-        );
+      if (editingContact) {
+        await api.updateContact(editingContact.id, payload);
+        notify?.("Emergency contact updated successfully.", "success");
+      } else {
+        await api.createContact(payload);
+        notify?.("Emergency contact added successfully.", "success");
       }
 
-      setMessage(
-        editingContact
-          ? "Emergency contact updated successfully."
-          : "Emergency contact added successfully."
-      );
-
       closeForm();
-
       await loadContacts();
     } catch (err) {
-      console.error("Save contact error:", err);
-      setError(err.message);
+      setError(err.message || "Unable to save emergency contact");
     } finally {
       setSaving(false);
     }
   }
 
-  // ==========================================
-  // DELETE CONTACT
-  // ==========================================
-
-  async function handleDelete(contactId) {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this emergency contact?"
-    );
-
-    if (!confirmed) {
-      return;
-    }
+  async function confirmDeleteContact() {
+    if (!pendingDelete) return;
 
     try {
-      setError("");
-      setMessage("");
-
-      const response = await fetch(
-        `${API_URL}/api/contacts/${contactId}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to delete emergency contact"
-        );
-      }
-
-      setMessage("Emergency contact deleted successfully.");
-
+      setDeleting(true);
+      await api.deleteContact(pendingDelete.id);
+      notify?.("Emergency contact removed.", "success");
+      setPendingDelete(null);
       await loadContacts();
     } catch (err) {
-      console.error("Delete contact error:", err);
-      setError(err.message);
+      notify?.(err.message || "Unable to delete emergency contact", "error");
+    } finally {
+      setDeleting(false);
     }
   }
-
-  // ==========================================
-  // LOADING
-  // ==========================================
 
   if (loading) {
     return (
       <section className="contacts-page">
         <div className="contacts-loading">
           <h2>Emergency Contacts</h2>
-          <p>Loading contacts...</p>
+          <p>Loading your safety network...</p>
         </div>
       </section>
     );
   }
 
-  // ==========================================
-  // PAGE
-  // ==========================================
-
   return (
     <section className="contacts-page">
-
-      {/* HEADER */}
-
       <div className="contacts-header">
         <div>
-          <span className="contacts-eyebrow">
-            SAFETY NETWORK
-          </span>
-
+          <span className="contacts-eyebrow">SAFETY NETWORK</span>
           <h2>Emergency Contacts</h2>
-
-          <p>
-            People Sakhi can contact during an emergency.
-          </p>
+          <p>Trusted people Sakhi prepares instant alerts for during an emergency.</p>
         </div>
 
         <button
@@ -276,61 +174,31 @@ function Contacts() {
         </button>
       </div>
 
-      {/* SUCCESS MESSAGE */}
-
-      {message && (
-        <div className="contacts-success">
-          {message}
-        </div>
-      )}
-
-      {/* ERROR MESSAGE */}
-
-      {error && (
-        <div className="contacts-error">
-          {error}
-        </div>
-      )}
-
-      {/* ADD / EDIT FORM */}
+      {error && <div className="contacts-error">{error}</div>}
 
       {showForm && (
         <div className="contact-form-card">
-
           <div className="contact-form-header">
             <div>
               <h3>
-                {editingContact
-                  ? "Edit Emergency Contact"
-                  : "Add Emergency Contact"}
+                {editingContact ? "Edit Emergency Contact" : "Add Emergency Contact"}
               </h3>
-
-              <p>
-                Add someone you trust to your Sakhi safety network.
-              </p>
+              <p>Add someone you trust to your Sakhi safety network.</p>
             </div>
 
             <button
               type="button"
               className="close-contact-form"
               onClick={closeForm}
+              aria-label="Close contact form"
             >
               ×
             </button>
           </div>
 
-          <form
-            className="contact-form"
-            onSubmit={handleSubmit}
-          >
-
-            {/* NAME */}
-
+          <form className="contact-form" onSubmit={handleSubmit}>
             <div className="contact-input-group">
-              <label htmlFor="contact-name">
-                Name
-              </label>
-
+              <label htmlFor="contact-name">Name</label>
               <input
                 id="contact-name"
                 type="text"
@@ -342,43 +210,32 @@ function Contacts() {
               />
             </div>
 
-            {/* PHONE */}
-
             <div className="contact-input-group">
-              <label htmlFor="contact-phone">
-                Phone Number
-              </label>
-
+              <label htmlFor="contact-phone">Phone Number</label>
               <input
                 id="contact-phone"
                 type="tel"
                 name="phone"
-                placeholder="10 digit phone number"
+                placeholder="10-digit phone number"
                 value={formData.phone}
                 onChange={handleChange}
                 maxLength="10"
+                pattern="[0-9]{10}"
                 required
               />
             </div>
 
-            {/* RELATIONSHIP */}
-
             <div className="contact-input-group">
-              <label htmlFor="contact-relationship">
-                Relationship
-              </label>
-
+              <label htmlFor="contact-relationship">Relationship</label>
               <input
                 id="contact-relationship"
                 type="text"
                 name="relationship"
-                placeholder="e.g. Mother, Father, Friend"
+                placeholder="e.g. Mother, Sister, Friend"
                 value={formData.relationship}
                 onChange={handleChange}
               />
             </div>
-
-            {/* PRIMARY */}
 
             <label className="primary-contact-option">
               <input
@@ -387,16 +244,10 @@ function Contacts() {
                 checked={formData.isPrimary}
                 onChange={handleChange}
               />
-
-              <span>
-                Make this my primary emergency contact
-              </span>
+              <span>Make this my primary emergency contact</span>
             </label>
 
-            {/* BUTTONS */}
-
             <div className="contact-form-actions">
-
               <button
                 type="button"
                 className="cancel-contact-button"
@@ -416,29 +267,16 @@ function Contacts() {
                     ? "Update Contact"
                     : "Save Contact"}
               </button>
-
             </div>
-
           </form>
         </div>
       )}
 
-      {/* CONTACT LIST */}
-
       {contacts.length === 0 ? (
         <div className="empty-contacts">
-
-          <div className="empty-contact-icon">
-            ♡
-          </div>
-
+          <div className="empty-contact-icon">♡</div>
           <h3>No emergency contacts yet</h3>
-
-          <p>
-            Add someone you trust so Sakhi can reach
-            them when needed.
-          </p>
-
+          <p>Add someone you trust so Sakhi can prepare alerts when needed.</p>
           <button
             type="button"
             className="empty-add-button"
@@ -446,84 +284,77 @@ function Contacts() {
           >
             + Add Your First Contact
           </button>
-
         </div>
       ) : (
         <div className="contacts-list">
-
           {contacts.map((contact) => (
-            <div
-              className="contact-card"
-              key={contact.id}
-            >
-
-              {/* AVATAR */}
-
+            <div className="contact-card" key={contact.id}>
               <div className="contact-avatar">
-                {contact.name
-                  ?.charAt(0)
-                  .toUpperCase()}
+                {contact.name?.charAt(0).toUpperCase()}
               </div>
 
-              {/* INFORMATION */}
-
               <div className="contact-info">
-
                 <div className="contact-name-row">
-
                   <h3>{contact.name}</h3>
-
                   {contact.isPrimary && (
-                    <span className="primary-badge">
-                      ★ Primary
-                    </span>
+                    <span className="primary-badge">★ Primary</span>
                   )}
-
                 </div>
 
                 <p className="contact-relationship">
-                  {contact.relationship ||
-                    "Emergency Contact"}
+                  {contact.relationship || "Emergency Contact"}
                 </p>
 
                 <p className="contact-phone">
-                  ☎ {contact.phone}
+                  <a href={`tel:${contact.phone}`} style={{ color: "inherit", textDecoration: "none" }}>
+                    ☎ {contact.phone}
+                  </a>
                 </p>
-
               </div>
 
-              {/* ACTIONS */}
-
               <div className="contact-actions">
-
+                <a
+                  href={`tel:${contact.phone}`}
+                  className="edit-contact-button"
+                  style={{ textDecoration: "none" }}
+                >
+                  📞 Call
+                </a>
                 <button
                   type="button"
                   className="edit-contact-button"
-                  onClick={() =>
-                    openEditForm(contact)
-                  }
+                  onClick={() => openEditForm(contact)}
                 >
                   ✏️ Edit
                 </button>
-
                 <button
                   type="button"
                   className="delete-contact-button"
-                  onClick={() =>
-                    handleDelete(contact.id)
-                  }
+                  onClick={() => setPendingDelete(contact)}
                 >
                   🗑️ Delete
                 </button>
-
               </div>
-
             </div>
           ))}
-
         </div>
       )}
 
+      <ConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Delete emergency contact?"
+        message={
+          pendingDelete
+            ? `Remove ${pendingDelete.name} (${pendingDelete.phone}) from your trusted safety network?`
+            : ""
+        }
+        confirmLabel="Delete Contact"
+        cancelLabel="Keep"
+        danger
+        loading={deleting}
+        onConfirm={confirmDeleteContact}
+        onCancel={() => setPendingDelete(null)}
+      />
     </section>
   );
 }

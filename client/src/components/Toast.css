@@ -1,0 +1,198 @@
+.sakhi-toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+  width: calc(100vw - 40px);
+  pointer-events: none;
+}
+
+.sakhi-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #4c0519;
+  border: 1px solid #f4c9d8;
+  box-shadow: 0 14px 32px rgba(76, 5, 25, 0.14);
+  font-size: 14px;
+  line-height: 1.45;
+  animation: sakhi-toast-in 0.22s ease;
+}
+
+.sakhi-toast.success {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+.sakhi-toast.error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.sakhi-toast.info {
+  border-color: #f4c9d8;
+  background: #fff1f6;
+  color: #5b1028;
+}
+
+.sakhi-toast-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.sakhi-toast-text {
+  flex: 1;
+}
+
+.sakhi-toast-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.sakhi-toast-close:hover {
+  opacity: 1;
+}
+
+@keyframes sakhi-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reusable Confirm & Action Modal */
+.sakhi-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(56, 12, 30, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9500;
+}
+
+.sakhi-modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border: 1px solid #f4c9d8;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(76, 5, 25, 0.22);
+  color: #4c0519;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.sakhi-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sakhi-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #5b1028;
+}
+
+.sakhi-modal-close {
+  border: none;
+  background: #fff1f6;
+  color: #5b1028;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sakhi-modal-close:hover {
+  background: #ffe0eb;
+}
+
+.sakhi-modal-body {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.sakhi-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sakhi-btn-secondary {
+  border: 1px solid #f0c2d3;
+  background: #ffffff;
+  color: #5b1028;
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sakhi-btn-secondary:hover {
+  background: #fff1f6;
+}
+
+.sakhi-btn-danger {
+  border: none;
+  background: #dc2626;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sakhi-btn-danger:hover {
+  background: #b91c1c;
+}
+
+.sakhi-btn-primary {
+  border: none;
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sakhi-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

@@ -1,5 +1,13 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { api } from "../api/client";
 import "./FinalDashboard.css";
+
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
 
 function FinalDashboard({
   user,
@@ -9,17 +17,48 @@ function FinalDashboard({
   onOpenEntrepreneurship,
   onEditProfile,
 }) {
-  const userName = user?.name || "Sakhi";
+  const [summary, setSummary] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const profileProgress =
-    user?.phone ? 100 : 85;
+  useEffect(() => {
+    let active = true;
+
+    async function loadSummary() {
+      try {
+        setLoading(true);
+        const data = await api.getDashboardSummary();
+        if (active) {
+          setSummary(data);
+        }
+      } catch {
+        if (active) {
+          setSummary(null);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadSummary();
+    return () => {
+      active = false;
+    };
+  }, [user?.name, user?.phone]);
+
+  const userName = user?.name || "Sakhi";
+  const stats = summary?.stats;
+  const readiness = summary?.readiness;
+  const profileProgress = readiness?.score ?? (user?.phone ? 80 : 60);
+  const activities = summary?.activities || [];
+  const upcomingSessions = summary?.upcomingSessions || [];
 
   const quickActions = [
     {
       icon: "🛡️",
       title: "Safety Hub",
-      description:
-        "Stay protected and access emergency support.",
+      description: "Activate SOS, log safe check-ins, and share live GPS.",
       button: "Open Safety",
       className: "safety",
       action: onOpenSafety,
@@ -27,8 +66,7 @@ function FinalDashboard({
     {
       icon: "💼",
       title: "Career",
-      description:
-        "Explore jobs, skills, learning and mentorship.",
+      description: "Search jobs, freelance gigs, skills, and book mentors.",
       button: "Explore Career",
       className: "career",
       action: onOpenCareer,
@@ -36,8 +74,7 @@ function FinalDashboard({
     {
       icon: "🚀",
       title: "Entrepreneurship",
-      description:
-        "Build your business ideas and grow your venture.",
+      description: "Explore business ideas, funding schemes, and guides.",
       button: "Explore Business",
       className: "business",
       action: onOpenEntrepreneurship,
@@ -45,115 +82,81 @@ function FinalDashboard({
     {
       icon: "☎️",
       title: "Emergency Contacts",
-      description:
-        "Manage the people you can contact during an emergency.",
+      description: "Manage trusted contacts notified during an SOS alert.",
       button: "Manage Contacts",
       className: "rural",
       action: onOpenContacts,
     },
   ];
 
-  const activities = [
-    {
-      icon: "🎓",
-      title: "Learning journey started",
-      description:
-        "You explored Business Learning.",
-      time: "Recently",
-    },
-    {
-      icon: "💼",
-      title: "Career section explored",
-      description:
-        "You viewed career opportunities.",
-      time: "Today",
-    },
-    {
-      icon: "🛡️",
-      title: "Safety Centre visited",
-      description:
-        "Your safety resources are available anytime.",
-      time: "Today",
-    },
-  ];
-
   return (
     <div className="final-dashboard">
+      {/* ACTIVE SOS WARNING */}
+      {stats?.activeSosAlerts > 0 && (
+        <section className="dashboard-sos-warning" role="alert">
+          <div>
+            <strong>🚨 You have {stats.activeSosAlerts} active SOS alert(s)</strong>
+            <span>Open Safety Hub to view location details or mark yourself safe.</span>
+          </div>
+          <button type="button" onClick={onOpenSafety}>
+            Open Safety Hub →
+          </button>
+        </section>
+      )}
 
-      {/* =====================================
-          HEADER
-      ===================================== */}
-
+      {/* HEADER */}
       <section className="final-welcome-card">
-
         <div className="final-welcome-content">
-
-          <span className="final-eyebrow">
-            YOUR SAKHI JOURNEY
-          </span>
-
+          <span className="final-eyebrow">YOUR SAKHI JOURNEY</span>
           <h1>
-            Good afternoon, {userName} 👋
+            {getGreeting()}, {userName} 👋
           </h1>
-
           <p>
-            Welcome back to your personal Sakhi space.
-            Continue building your skills, career,
-            confidence and independence.
+            Welcome back to your personal Sakhi space. Track your safety
+            readiness, discover verified opportunities, and grow with mentors.
           </p>
-
         </div>
 
         <div className="final-profile-circle">
           {userName.charAt(0).toUpperCase()}
         </div>
-
       </section>
 
-
-      {/* =====================================
-          PROFILE PROGRESS
-      ===================================== */}
-
+      {/* LIVE PROFILE & SAFETY READINESS */}
       <section className="final-profile-progress">
-
         <div className="progress-header">
-
           <div>
-
-            <span className="final-eyebrow">
-              YOUR PROFILE
-            </span>
-
-            <h2>
-              Complete your Sakhi profile
-            </h2>
-
+            <span className="final-eyebrow">SAFETY &amp; PROFILE READINESS</span>
+            <h2>Complete your Sakhi setup</h2>
           </div>
-
-          <strong>
-            {profileProgress}%
-          </strong>
-
+          <strong>{profileProgress}%</strong>
         </div>
 
         <div className="progress-bar-container">
-
           <div
             className="progress-bar-fill"
-            style={{
-              width: `${profileProgress}%`,
-            }}
+            style={{ width: `${profileProgress}%` }}
           />
-
         </div>
 
-        <div className="progress-footer">
+        {readiness?.checklist && (
+          <div className="readiness-checklist">
+            {readiness.checklist.map((item) => (
+              <span
+                key={item.key}
+                className={item.completed ? "checklist-pill done" : "checklist-pill"}
+              >
+                {item.completed ? "✓" : "○"} {item.label}
+              </span>
+            ))}
+          </div>
+        )}
 
+        <div className="progress-footer">
           <span>
             {profileProgress >= 100
-              ? "Your profile is complete! 🌸"
-              : "You're almost there!"}
+              ? "Your Sakhi profile & safety network are all set! 🌸"
+              : `${readiness?.completedCount ?? 1} of ${readiness?.totalCount ?? 5} milestones completed`}
           </span>
 
           <button
@@ -161,64 +164,27 @@ function FinalDashboard({
             className="complete-profile-button"
             onClick={onEditProfile}
           >
-            {profileProgress >= 100
-              ? "Edit Profile →"
-              : "Complete Profile →"}
+            {user?.phone ? "Edit Profile →" : "Complete Profile →"}
           </button>
-
         </div>
-
       </section>
 
-
-      {/* =====================================
-          QUICK ACCESS
-      ===================================== */}
-
+      {/* QUICK ACCESS */}
       <section className="final-section">
-
         <div className="final-section-heading">
-
           <div>
-
-            <span className="final-eyebrow">
-              QUICK ACCESS
-            </span>
-
-            <h2>
-              Everything you need, in one place
-            </h2>
-
+            <span className="final-eyebrow">QUICK ACCESS</span>
+            <h2>Everything you need, in one place</h2>
           </div>
-
-          <p>
-            Continue your Sakhi journey
-          </p>
-
+          <p>Live workspace</p>
         </div>
 
-
         <div className="quick-access-grid">
-
-          {quickActions.map((action, index) => (
-
-            <div
-              className={`quick-action-card ${action.className}`}
-              key={index}
-            >
-
-              <div className="quick-action-icon">
-                {action.icon}
-              </div>
-
-              <h3>
-                {action.title}
-              </h3>
-
-              <p>
-                {action.description}
-              </p>
-
+          {quickActions.map((action) => (
+            <div className={`quick-action-card ${action.className}`} key={action.title}>
+              <div className="quick-action-icon">{action.icon}</div>
+              <h3>{action.title}</h3>
+              <p>{action.description}</p>
               <button
                 type="button"
                 className="quick-action-button"
@@ -227,288 +193,164 @@ function FinalDashboard({
                 {action.button}
                 <span>→</span>
               </button>
-
             </div>
-
           ))}
-
         </div>
-
       </section>
 
-
-      {/* =====================================
-          STATS
-      ===================================== */}
-
+      {/* LIVE STATS */}
       <section className="final-stats-grid">
-
-        <div className="final-stat-card">
-
-          <div className="stat-icon">
-            🎯
-          </div>
-
+        <div className="final-stat-card clickable-stat" onClick={onOpenContacts}>
+          <div className="stat-icon">☎️</div>
           <div>
-            <span>
-              Goals
-            </span>
-
-            <strong>
-              4
-            </strong>
-
-            <small>
-              Active goals
-            </small>
+            <span>Contacts</span>
+            <strong>{loading ? "—" : (stats?.emergencyContacts ?? 0)}</strong>
+            <small>Trusted network</small>
           </div>
-
         </div>
 
-
-        <div className="final-stat-card">
-
-          <div className="stat-icon">
-            📚
-          </div>
-
+        <div className="final-stat-card clickable-stat" onClick={onOpenCareer}>
+          <div className="stat-icon">💼</div>
           <div>
-            <span>
-              Learning
-            </span>
-
-            <strong>
-              68%
-            </strong>
-
+            <span>Opportunities</span>
+            <strong>{loading ? "—" : (stats?.totalOpportunities ?? 0)}</strong>
             <small>
-              Progress
+              {stats ? `${stats.jobsCount} jobs · ${stats.freelanceCount} gigs` : "Jobs & freelance"}
             </small>
           </div>
-
         </div>
 
-
-        <div
-          className="final-stat-card clickable-stat"
-          onClick={onOpenCareer}
-        >
-
-          <div className="stat-icon">
-            💼
-          </div>
-
+        <div className="final-stat-card clickable-stat" onClick={onOpenCareer}>
+          <div className="stat-icon">🤝</div>
           <div>
-            <span>
-              Career
-            </span>
+            <span>Mentors</span>
+            <strong>{loading ? "—" : (stats?.mentorsCount ?? 0)}</strong>
+            <small>{stats?.mentorshipRequestsCount ?? 0} request(s) sent</small>
+          </div>
+        </div>
 
-            <strong>
-              12
-            </strong>
-
+        <div className="final-stat-card clickable-stat" onClick={onOpenSafety}>
+          <div className="stat-icon">🛡️</div>
+          <div>
+            <span>Safety Status</span>
+            <strong>{stats?.activeSosAlerts > 0 ? "Alert" : "Ready"}</strong>
             <small>
-              Opportunities
+              {stats?.activeSosAlerts > 0
+                ? `${stats.activeSosAlerts} active SOS`
+                : "No active alerts"}
             </small>
           </div>
-
         </div>
-
-
-        <div className="final-stat-card">
-
-          <div className="stat-icon">
-            🌱
-          </div>
-
-          <div>
-            <span>
-              Growth
-            </span>
-
-            <strong>
-              +24%
-            </strong>
-
-            <small>
-              This month
-            </small>
-          </div>
-
-        </div>
-
       </section>
 
-
-      {/* =====================================
-          LOWER DASHBOARD
-      ===================================== */}
-
+      {/* LOWER DASHBOARD */}
       <section className="final-lower-grid">
-
-
-        {/* =====================================
-            RECENT ACTIVITY
-        ===================================== */}
-
+        {/* REAL ACTIVITY FEED */}
         <div className="final-panel">
-
           <div className="panel-header">
-
             <div>
-
-              <span className="final-eyebrow">
-                ACTIVITY
-              </span>
-
-              <h2>
-                Recent Activity
-              </h2>
-
+              <span className="final-eyebrow">LIVE ACTIVITY</span>
+              <h2>Recent Activity</h2>
             </div>
-
           </div>
-
 
           <div className="activity-list">
-
-            {activities.map((activity, index) => (
-
-              <div
-                className="activity-item"
-                key={index}
-              >
-
-                <div className="activity-icon">
-                  {activity.icon}
-                </div>
-
-                <div className="activity-content">
-
-                  <h3>
-                    {activity.title}
-                  </h3>
-
-                  <p>
-                    {activity.description}
-                  </p>
-
-                </div>
-
-                <span className="activity-time">
-                  {activity.time}
-                </span>
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-
-        {/* =====================================
-            TODAY'S GOAL
-        ===================================== */}
-
-        <div className="final-panel goal-panel">
-
-          <div className="panel-header">
-
-            <div>
-
-              <span className="final-eyebrow">
-                YOUR GOAL
-              </span>
-
-              <h2>
-                Today's Progress
-              </h2>
-
-            </div>
-
-            <span className="goal-badge">
-              3 / 5
-            </span>
-
-          </div>
-
-
-          <div className="goal-content">
-
-            <div className="goal-circle">
-
-              <div>
-
-                <strong>
-                  60%
-                </strong>
-
-                <span>
-                  Complete
-                </span>
-
-              </div>
-
-            </div>
-
-
-            <div className="goal-details">
-
-              <h3>
-                Keep moving forward 🌸
-              </h3>
-
-              <p>
-                Complete two more activities
-                to reach today's goal.
+            {loading ? (
+              <p className="dashboard-muted">Loading your activity...</p>
+            ) : activities.length === 0 ? (
+              <p className="dashboard-muted">
+                Your actions will appear here automatically.
               </p>
-
-              <button
-                type="button"
-                className="goal-button"
-                onClick={onOpenCareer}
-              >
-                Continue Journey →
-              </button>
-
-            </div>
-
+            ) : (
+              activities.map((activity) => (
+                <div className="activity-item" key={activity.id}>
+                  <div className="activity-icon">{activity.icon}</div>
+                  <div className="activity-content">
+                    <h3>{activity.title}</h3>
+                    <p>{activity.description}</p>
+                  </div>
+                  <span className="activity-time">{activity.time}</span>
+                </div>
+              ))
+            )}
           </div>
-
         </div>
 
+        {/* UPCOMING SESSIONS / GOAL */}
+        <div className="final-panel goal-panel">
+          <div className="panel-header">
+            <div>
+              <span className="final-eyebrow">MENTORSHIP</span>
+              <h2>Upcoming Sessions</h2>
+            </div>
+            <span className="goal-badge">{upcomingSessions.length} scheduled</span>
+          </div>
+
+          {upcomingSessions.length > 0 ? (
+            <div className="upcoming-sessions-list">
+              {upcomingSessions.map((session) => (
+                <div className="upcoming-session-item" key={session.id}>
+                  <div>
+                    <strong>{session.mentorshipRequest?.mentor?.name}</strong>
+                    <small>
+                      {new Date(session.scheduledAt).toLocaleString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}{" "}
+                      · {session.duration} min
+                    </small>
+                  </div>
+                  {session.meetingUrl && (
+                    <a
+                      href={session.meetingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="session-join-link"
+                    >
+                      Join →
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="goal-content">
+              <div className="goal-circle">
+                <div>
+                  <strong>{profileProgress}%</strong>
+                  <span>Ready</span>
+                </div>
+              </div>
+
+              <div className="goal-details">
+                <h3>Keep moving forward 🌸</h3>
+                <p>
+                  Connect with a mentor in Career Hub to schedule your first
+                  1-on-1 guidance session.
+                </p>
+                <button
+                  type="button"
+                  className="goal-button"
+                  onClick={onOpenCareer}
+                >
+                  Find a Mentor →
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </section>
 
-
-      {/* =====================================
-          EMPOWERMENT BANNER
-      ===================================== */}
-
+      {/* EMPOWERMENT BANNER */}
       <section className="empowerment-banner">
-
-        <div className="empowerment-icon">
-          🌸
-        </div>
-
+        <div className="empowerment-icon">🌸</div>
         <div>
-
-          <span className="final-eyebrow">
-            SAKHI REMINDER
-          </span>
-
-          <h2>
-            Your journey. Your choices. Your future.
-          </h2>
-
-          <p>
-            Every small step you take today
-            builds a stronger tomorrow.
-          </p>
-
+          <span className="final-eyebrow">SAKHI REMINDER</span>
+          <h2>Your journey. Your choices. Your future.</h2>
+          <p>Every small step you take today builds a stronger tomorrow.</p>
         </div>
-
         <button
           type="button"
           className="empowerment-button"
@@ -516,9 +358,7 @@ function FinalDashboard({
         >
           Keep Growing →
         </button>
-
       </section>
-
     </div>
   );
 }

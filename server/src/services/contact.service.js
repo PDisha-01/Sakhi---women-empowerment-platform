@@ -1,148 +1,82 @@
-const { PrismaClient } = require("@prisma/client");
-const { PrismaPg } = require("@prisma/adapter-pg");
-
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
-});
-
-const prisma = new PrismaClient({
-  adapter,
-});
-
+const prisma = require("../lib/prisma");
+const { AppError } = require("../lib/errors");
 
 async function createContact(userId, contactData) {
-  const {
-    name,
-    phone,
-    relationship,
-    isPrimary = false,
-  } = contactData;
+  const { name, phone, relationship = null, isPrimary = false } = contactData;
 
-  if (!name || !phone) {
-    throw new Error("Name and phone are required");
-  }
+  return prisma.$transaction(async (tx) => {
+    if (isPrimary) {
+      await tx.emergencyContact.updateMany({
+        where: { userId },
+        data: { isPrimary: false },
+      });
+    }
 
-  if (isPrimary) {
-    await prisma.emergencyContact.updateMany({
-      where: {
-        userId,
-      },
+    return tx.emergencyContact.create({
       data: {
-        isPrimary: false,
+        userId,
+        name,
+        phone,
+        relationship,
+        isPrimary,
       },
     });
-  }
-
-  return prisma.emergencyContact.create({
-    data: {
-      userId,
-      name,
-      phone,
-      relationship: relationship || null,
-      isPrimary,
-    },
   });
 }
-
 
 async function getContacts(userId) {
   return prisma.emergencyContact.findMany({
-    where: {
-      userId,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
+    where: { userId },
+    orderBy: [{ isPrimary: "desc" }, { createdAt: "desc" }],
   });
 }
-
 
 async function updateContact(userId, contactId, contactData) {
-  const id = Number(contactId);
+  const existing = await prisma.emergencyContact.findFirst({
+    where: { id: contactId, userId },
+  });
 
-  if (Number.isNaN(id)) {
-    throw new Error("Invalid contact ID");
+  if (!existing) {
+    throw new AppError(404, "Contact not found");
   }
 
-  const {
-    name,
-    phone,
-    relationship,
-    isPrimary = false,
-  } = contactData;
+  const { name, phone, relationship = null, isPrimary = false } = contactData;
 
-  if (!name || !phone) {
-    throw new Error("Name and phone are required");
-  }
+  return prisma.$transaction(async (tx) => {
+    if (isPrimary) {
+      await tx.emergencyContact.updateMany({
+        where: { userId, NOT: { id: contactId } },
+        data: { isPrimary: false },
+      });
+    }
 
-  const existingContact =
-    await prisma.emergencyContact.findFirst({
-      where: {
-        id,
-        userId,
-      },
-    });
-
-  if (!existingContact) {
-    throw new Error("Contact not found");
-  }
-
-  if (isPrimary) {
-    await prisma.emergencyContact.updateMany({
-      where: {
-        userId,
-        NOT: {
-          id,
-        },
-      },
+    return tx.emergencyContact.update({
+      where: { id: contactId },
       data: {
-        isPrimary: false,
+        name,
+        phone,
+        relationship,
+        isPrimary,
       },
     });
-  }
-
-  return prisma.emergencyContact.update({
-    where: {
-      id,
-    },
-    data: {
-      name,
-      phone,
-      relationship: relationship || null,
-      isPrimary,
-    },
   });
 }
 
-
 async function deleteContact(userId, contactId) {
-  const id = Number(contactId);
+  const existing = await prisma.emergencyContact.findFirst({
+    where: { id: contactId, userId },
+  });
 
-  if (Number.isNaN(id)) {
-    throw new Error("Invalid contact ID");
-  }
-
-  const existingContact =
-    await prisma.emergencyContact.findFirst({
-      where: {
-        id,
-        userId,
-      },
-    });
-
-  if (!existingContact) {
-    throw new Error("Contact not found");
+  if (!existing) {
+    throw new AppError(404, "Contact not found");
   }
 
   await prisma.emergencyContact.delete({
-    where: {
-      id,
-    },
+    where: { id: contactId },
   });
 
   return true;
 }
-
 
 module.exports = {
   createContact,

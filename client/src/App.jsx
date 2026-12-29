@@ -1,37 +1,46 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./App.css";
+import {
+  api,
+  clearToken,
+  getToken,
+  setToken,
+  setUnauthorizedHandler,
+} from "./api/client";
 import SafetyCenter from "./components/SafetyCenter";
 import Contacts from "./components/Contacts";
 import CareerDashboard from "./components/CareerDashboard";
 import EntrepreneurshipDashboard from "./components/EntrepreneurshipDashboard";
 import FinalDashboard from "./components/FinalDashboard";
 import Footer from "./components/Footer";
+import Toast from "./components/Toast";
 
-const API_URL = "https://sakhi-women-empowerment-platform-tc.vercel.app";
+const APP_PAGES = ["dashboard", "safety", "contacts", "career", "entrepreneurship"];
+
+function getInitialAppPage() {
+  const hash = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+  return APP_PAGES.includes(hash) ? hash : "dashboard";
+}
 
 function App() {
   const [page, setPage] = useState("login");
-
   const [user, setUser] = useState(null);
-
+  const [booting, setBooting] = useState(Boolean(getToken()));
   const [message, setMessage] = useState("");
-
   const [loading, setLoading] = useState(false);
 
+  const [toasts, setToasts] = useState([]);
+
   const [editingProfile, setEditingProfile] = useState(false);
-
   const [profileLoading, setProfileLoading] = useState(false);
-
-  const [profileData, setProfileData] = useState({
-    name: "",
-    phone: "",
+  const [profileData, setProfileData] = useState({ name: "", phone: "" });
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: "",
+    newPassword: "",
   });
+  const [passwordLoading, setPasswordLoading] = useState(false);
 
-  const [loginData, setLoginData] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [loginData, setLoginData] = useState({ email: "", password: "" });
   const [registerData, setRegisterData] = useState({
     name: "",
     email: "",
@@ -39,893 +48,592 @@ function App() {
     phone: "",
   });
 
-  // ==========================================
-  // CHECK EXISTING LOGIN
-  // ==========================================
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
+  }, []);
+
+  const notify = useCallback(
+    (text, type = "info") => {
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      setToasts((prev) => [...prev.slice(-3), { id, message: text, type }]);
+      setTimeout(() => {
+        dismissToast(id);
+      }, 4200);
+    },
+    [dismissToast]
+  );
+
+  const navigate = useCallback((nextPage) => {
+    setMessage("");
+    setPage(nextPage);
+    if (APP_PAGES.includes(nextPage)) {
+      window.location.hash = nextPage;
+    } else if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
+  const logout = useCallback(
+    (toastMessage = null) => {
+      clearToken();
+      setUser(null);
+      setLoginData({ email: "", password: "" });
+      navigate("login");
+      if (toastMessage) {
+        notify(toastMessage, "info");
+      }
+    },
+    [navigate, notify]
+  );
 
   useEffect(() => {
-    const token = localStorage.getItem("sakhi_token");
+    setUnauthorizedHandler(() => {
+      logout("Your session expired. Please sign in again.");
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [logout]);
 
+  // Restore session on mount
+  useEffect(() => {
+    const token = getToken();
     if (!token) {
       return;
     }
 
-    fetchUser(token);
+    let active = true;
+    async function restoreSession() {
+      try {
+        const data = await api.me();
+        if (active) {
+          setUser(data.user);
+          setPage(getInitialAppPage());
+        }
+      } catch {
+        if (active) {
+          clearToken();
+          setUser(null);
+          setPage("login");
+        }
+      } finally {
+        if (active) setBooting(false);
+      }
+    }
+
+    restoreSession();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  // ==========================================
-  // GET CURRENT USER
-  // ==========================================
-
-  async function fetchUser(token) {
-    try {
-      const response = await fetch(
-        `${API_URL}/api/users/me`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        localStorage.removeItem("sakhi_token");
-        setUser(null);
-        setPage("login");
-        return;
-      }
-
-      setUser(data.user);
-      setPage("dashboard");
-    } catch (error) {
-      console.error("Unable to fetch user:", error);
+  // Sync browser back/forward hash navigation
+  useEffect(() => {
+    function handleHashChange() {
+      if (!user) return;
+      const hashPage = getInitialAppPage();
+      setPage(hashPage);
     }
-  }
-
-  // ==========================================
-  // LOGIN
-  // ==========================================
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, [user]);
 
   function handleLoginChange(event) {
     const { name, value } = event.target;
-
-    setLoginData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+    setLoginData((prev) => ({ ...prev, [name]: value }));
   }
 
   async function handleLogin(event) {
     event.preventDefault();
-
     setLoading(true);
     setMessage("");
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/auth/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(loginData),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setMessage(data.message || "Login failed");
-        return;
-      }
-
-      localStorage.setItem(
-        "sakhi_token",
-        data.token
-      );
-
-      setUser(data.user || null);
-
-      setLoginData({
-        email: "",
-        password: "",
-      });
-
-      // Get complete profile from backend
-      await fetchUser(data.token);
-
-      setMessage("");
+      const data = await api.login(loginData);
+      setToken(data.token);
+      setUser(data.user);
+      setLoginData({ email: "", password: "" });
+      navigate(getInitialAppPage());
+      notify(`Welcome back, ${data.user.name}!`, "success");
     } catch (error) {
-      console.error("Login error:", error);
-
-      setMessage(
-        "Unable to connect to Sakhi server"
-      );
+      setMessage(error.message || "Login failed");
     } finally {
       setLoading(false);
     }
   }
 
-  // ==========================================
-  // REGISTER
-  // ==========================================
-
   function handleRegisterChange(event) {
     const { name, value } = event.target;
-
-    setRegisterData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+    setRegisterData((prev) => ({ ...prev, [name]: value }));
   }
 
   async function handleRegister(event) {
     event.preventDefault();
-
     setLoading(true);
     setMessage("");
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/auth/register`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(registerData),
-        }
-      );
+      const payload = {
+        name: registerData.name.trim(),
+        email: registerData.email.trim(),
+        password: registerData.password,
+        ...(registerData.phone.trim() ? { phone: registerData.phone.trim() } : {}),
+      };
+      const data = await api.register(payload);
 
-      const data = await response.json();
+      setRegisterData({ name: "", email: "", password: "", phone: "" });
 
-      if (!response.ok) {
-        setMessage(
-          data.message || "Registration failed"
-        );
-        return;
+      // Auto sign-in if token is returned
+      if (data.token && data.user) {
+        setToken(data.token);
+        setUser(data.user);
+        navigate("dashboard");
+        notify(`Welcome to Sakhi, ${data.user.name}! 🌸`, "success");
+      } else {
+        setMessage("Account created successfully. Please sign in.");
+        setLoginData({ email: payload.email, password: "" });
+        navigate("login");
       }
-
-      setMessage(
-        "Account created successfully. Please sign in."
-      );
-
-      setLoginData({
-        email: registerData.email,
-        password: "",
-      });
-
-      setRegisterData({
-        name: "",
-        email: "",
-        password: "",
-        phone: "",
-      });
-
-      setTimeout(() => {
-        setPage("login");
-        setMessage("");
-      }, 1200);
     } catch (error) {
-      console.error("Registration error:", error);
-
-      setMessage(
-        "Unable to connect to Sakhi server"
-      );
+      setMessage(error.message || "Registration failed");
     } finally {
       setLoading(false);
     }
   }
-
-  // ==========================================
-  // LOGOUT
-  // ==========================================
-
-  function logout() {
-    localStorage.removeItem("sakhi_token");
-
-    setUser(null);
-
-    setLoginData({
-      email: "",
-      password: "",
-    });
-
-    setPage("login");
-    setMessage("");
-  }
-
-  // ==========================================
-  // START EDIT PROFILE
-  // ==========================================
 
   function startEditProfile() {
     setProfileData({
       name: user?.name || "",
       phone: user?.phone || "",
     });
-
+    setPasswordData({ currentPassword: "", newPassword: "" });
     setMessage("");
-
     setEditingProfile(true);
   }
 
-  // ==========================================
-  // PROFILE INPUT CHANGE
-  // ==========================================
-
-  function handleProfileChange(event) {
-    const { name, value } = event.target;
-
-    setProfileData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  }
-
-  // ==========================================
-  // CANCEL PROFILE EDIT
-  // ==========================================
-
   function cancelEditProfile() {
     setEditingProfile(false);
-
-    setProfileData({
-      name: "",
-      phone: "",
-    });
-
+    setProfileData({ name: "", phone: "" });
+    setPasswordData({ currentPassword: "", newPassword: "" });
     setMessage("");
   }
 
-  // ==========================================
-  // SAVE PROFILE
-  // ==========================================
-
   async function saveProfile(event) {
     event.preventDefault();
-
-    const token =
-      localStorage.getItem("sakhi_token");
-
-    if (!token) {
-      setMessage(
-        "Your session has expired. Please login again."
-      );
-
-      logout();
-
-      return;
-    }
-
     setProfileLoading(true);
     setMessage("");
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/users/me`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            name: profileData.name.trim(),
-            phone: profileData.phone.trim(),
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        if (data.errors?.length > 0) {
-          setMessage(
-            data.errors[0].message ||
-              "Invalid profile information"
-          );
-        } else {
-          setMessage(
-            data.message ||
-              "Unable to update profile"
-          );
-        }
-
-        return;
-      }
-
-      setUser(data.user);
-
-      setEditingProfile(false);
-
-      setMessage(
-        "Profile updated successfully!"
-      );
-
-      setProfileData({
-        name: "",
-        phone: "",
+      const data = await api.updateProfile({
+        name: profileData.name.trim(),
+        phone: profileData.phone.trim() || null,
       });
+      setUser(data.user);
+      setEditingProfile(false);
+      notify("Profile updated successfully!", "success");
     } catch (error) {
-      console.error(
-        "Profile update error:",
-        error
-      );
-
-      setMessage(
-        "Unable to connect to Sakhi server"
-      );
+      setMessage(error.message || "Unable to update profile");
     } finally {
       setProfileLoading(false);
     }
   }
 
-  // ==========================================
-  // DASHBOARD
-  // ==========================================
+  async function handleChangePassword(event) {
+    event.preventDefault();
+    setPasswordLoading(true);
+    setMessage("");
 
-  if (
-  (page === "dashboard" ||
-    page === "safety" ||
-    page === "contacts" ||
-    page === "career" ||
-    page === "entrepreneurship") &&
-  user
-) {
+    try {
+      await api.changePassword(passwordData);
+      setPasswordData({ currentPassword: "", newPassword: "" });
+      notify("Password updated successfully!", "success");
+    } catch (error) {
+      setMessage(error.message || "Unable to update password");
+    } finally {
+      setPasswordLoading(false);
+    }
+  }
+
+  if (booting) {
     return (
-      <div className="app-shell">
-
-        {/* NAVBAR */}
-
-        <nav className="navbar">
-
-          <div className="brand">
-
-            <div className="brand-icon">
-              S
-            </div>
-
-            <div>
-              <div className="brand-name">
-                Sakhi
-              </div>
-
-              <div className="brand-tagline">
-                Empower. Connect. Protect.
-              </div>
-            </div>
-
+      <div className="auth-page" style={{ display: "grid", placeItems: "center" }}>
+        <div style={{ textAlign: "center", color: "#5b1028" }}>
+          <div className="brand-icon large" style={{ margin: "0 auto 14px" }}>
+            S
           </div>
-
-          <button
-            className="logout-button"
-            onClick={logout}
-          >
-            Logout
-          </button>
-
-        </nav>
-
-        <main className="dashboard-layout">
-
-  {/* SIDEBAR */}
-
-  <aside className="sidebar">
-
-    <div className="sidebar-logo">
-
-      <div>
-        <strong>lets begin</strong>
-      </div>
-
-    </div>
-
-    <div className="sidebar-menu">
-
-      <button
-        className={page === "dashboard" ? "active" : ""}
-        onClick={() => setPage("dashboard")}
-      >
-        <span>⌂</span>
-        <span>Home</span>
-      </button>
-
-      <button
-        className={page === "safety" ? "active" : ""}
-        onClick={() => setPage("safety")}
-      >
-        <span>🛡</span>
-        <span>Safety Hub</span>
-      </button>
-
-      <button
-        className={page === "contacts" ? "active" : ""}
-        onClick={() => setPage("contacts")}
-      >
-        <span>☎</span>
-        <span>Emergency Contacts</span>
-      </button>
-
-      <button
-        className={page === "career" ? "active" : ""}
-        onClick={() => setPage("career")}
-      >
-        <span>💼</span>
-        <span>Career</span>
-      </button>
-
-      <button
-        className={page === "entrepreneurship" ? "active" : ""}
-        onClick={() => setPage("entrepreneurship")}
-      >
-        <span>🚀</span>
-        <span>Entrepreneurship</span>
-      </button>
-
-    </div>
-
-  </aside>
-
-
-  {/* RIGHT SIDE CONTENT */}
-
-  <section className="dashboard-content">
-{editingProfile && (
-  <div className="profile-modal-overlay">
-
-    <div className="profile-modal">
-
-      <div className="profile-modal-header">
-
-        <div>
-          <span className="final-eyebrow">
-            YOUR PROFILE
-          </span>
-
-          <h2>
-            Complete your profile
-          </h2>
-
-          <p>
-            Keep your Sakhi profile up to date.
-          </p>
+          <p style={{ fontWeight: 600 }}>Loading your Sakhi workspace...</p>
         </div>
-
-        <button
-          type="button"
-          className="profile-close-button"
-          onClick={cancelEditProfile}
-        >
-          ×
-        </button>
-
-      </div>
-
-      <form
-        className="profile-form"
-        onSubmit={saveProfile}
-      >
-
-        <div className="input-group">
-
-          <label>
-            Full Name
-          </label>
-
-          <input
-            type="text"
-            name="name"
-            value={profileData.name}
-            onChange={handleProfileChange}
-            placeholder="Enter your name"
-            required
-          />
-
-        </div>
-
-        <div className="input-group">
-
-          <label>
-            Phone
-          </label>
-
-          <input
-            type="tel"
-            name="phone"
-            value={profileData.phone}
-            onChange={handleProfileChange}
-            placeholder="10-digit phone number"
-            pattern="[0-9]{10}"
-            title="Phone number must contain exactly 10 digits"
-          />
-
-        </div>
-
-        {message && (
-          <div className="message">
-            {message}
-          </div>
-        )}
-
-        <div className="profile-modal-actions">
-
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={cancelEditProfile}
-          >
-            Cancel
-          </button>
-
-          <button
-            type="submit"
-            className="primary-button"
-            disabled={profileLoading}
-          >
-            {profileLoading
-              ? "Saving..."
-              : "Save Profile"}
-          </button>
-
-        </div>
-
-      </form>
-
-    </div>
-
-  </div>
-)}
-   {page === "dashboard" ? (
-
-  <FinalDashboard
-    user={user}
-
-    onOpenSafety={() => {
-      setMessage("");
-      setPage("safety");
-    }}
-
-    onOpenContacts={() => {
-      setMessage("");
-      setPage("contacts");
-    }}
-
-    onOpenCareer={() => {
-      setMessage("");
-      setPage("career");
-    }}
-
-    onOpenEntrepreneurship={() => {
-      setMessage("");
-      setPage("entrepreneurship");
-    }}
-
-    onEditProfile={startEditProfile}
-  />
-
-) : page === "safety" ? (
-
-      <SafetyCenter
-        onOpenContacts={() => setPage("contacts")}
-      />
-
-    ) : page === "contacts" ? (
-
-      <Contacts />
-
-    ) : page === "career" ? (
-
-      <CareerDashboard
-        onFindJobs={() => {
-          alert("Job opportunities section coming next.");
-        }}
-      />
-
-    ) : page === "entrepreneurship" ? (
-
-      <EntrepreneurshipDashboard />
-
-    ) : null}
-
-  </section>
-
-</main>
-<Footer />
       </div>
     );
   }
 
-  // ==========================================
-  // LOGIN / REGISTER PAGE
-  // ==========================================
+  if (APP_PAGES.includes(page) && user) {
+    return (
+      <div className="app-shell">
+        <nav className="navbar">
+          <div
+            className="brand"
+            style={{ cursor: "pointer" }}
+            onClick={() => navigate("dashboard")}
+          >
+            <div className="brand-icon">S</div>
+            <div>
+              <div className="brand-name">Sakhi</div>
+              <div className="brand-tagline">Empower. Connect. Protect.</div>
+            </div>
+          </div>
+
+          <button className="logout-button" onClick={() => logout("Signed out safely.")}>
+            Logout
+          </button>
+        </nav>
+
+        <main className="dashboard-layout">
+          <aside className="sidebar">
+            <div className="sidebar-logo">
+              <div>
+                <strong>{user.name?.split(" ")[0] || "Welcome"}</strong>
+              </div>
+            </div>
+
+            <div className="sidebar-menu">
+              <button
+                className={page === "dashboard" ? "active" : ""}
+                onClick={() => navigate("dashboard")}
+              >
+                <span>⌂</span>
+                <span>Home</span>
+              </button>
+
+              <button
+                className={page === "safety" ? "active" : ""}
+                onClick={() => navigate("safety")}
+              >
+                <span>🛡</span>
+                <span>Safety Hub</span>
+              </button>
+
+              <button
+                className={page === "contacts" ? "active" : ""}
+                onClick={() => navigate("contacts")}
+              >
+                <span>☎</span>
+                <span>Emergency Contacts</span>
+              </button>
+
+              <button
+                className={page === "career" ? "active" : ""}
+                onClick={() => navigate("career")}
+              >
+                <span>💼</span>
+                <span>Career</span>
+              </button>
+
+              <button
+                className={page === "entrepreneurship" ? "active" : ""}
+                onClick={() => navigate("entrepreneurship")}
+              >
+                <span>🚀</span>
+                <span>Entrepreneurship</span>
+              </button>
+            </div>
+          </aside>
+
+          <section className="dashboard-content">
+            {editingProfile && (
+              <div className="profile-modal-overlay">
+                <div className="profile-modal">
+                  <div className="profile-modal-header">
+                    <div>
+                      <span className="final-eyebrow">YOUR ACCOUNT</span>
+                      <h2>Manage your profile</h2>
+                      <p>Update your details or change your password.</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="profile-close-button"
+                      onClick={cancelEditProfile}
+                      aria-label="Close profile dialog"
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  <form className="profile-form" onSubmit={saveProfile}>
+                    <div className="input-group">
+                      <label>Full Name</label>
+                      <input
+                        type="text"
+                        name="name"
+                        value={profileData.name}
+                        onChange={(e) =>
+                          setProfileData((prev) => ({ ...prev, name: e.target.value }))
+                        }
+                        placeholder="Enter your name"
+                        required
+                      />
+                    </div>
+
+                    <div className="input-group">
+                      <label>Phone</label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={profileData.phone}
+                        onChange={(e) =>
+                          setProfileData((prev) => ({ ...prev, phone: e.target.value }))
+                        }
+                        placeholder="10-digit phone number"
+                        pattern="[0-9]{10}"
+                        title="Phone number must contain exactly 10 digits"
+                      />
+                    </div>
+
+                    <div className="profile-modal-actions">
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={cancelEditProfile}
+                      >
+                        Cancel
+                      </button>
+
+                      <button
+                        type="submit"
+                        className="primary-button"
+                        disabled={profileLoading}
+                      >
+                        {profileLoading ? "Saving..." : "Save Profile"}
+                      </button>
+                    </div>
+                  </form>
+
+                  <hr style={{ border: "none", borderTop: "1px solid #f4d6e1", margin: "20px 0" }} />
+
+                  <form className="profile-form" onSubmit={handleChangePassword}>
+                    <strong style={{ fontSize: "14px", color: "#5b1028" }}>
+                      Change Password
+                    </strong>
+                    <div className="input-group">
+                      <label>Current Password</label>
+                      <input
+                        type="password"
+                        value={passwordData.currentPassword}
+                        onChange={(e) =>
+                          setPasswordData((prev) => ({
+                            ...prev,
+                            currentPassword: e.target.value,
+                          }))
+                        }
+                        required
+                      />
+                    </div>
+                    <div className="input-group">
+                      <label>New Password</label>
+                      <input
+                        type="password"
+                        minLength={8}
+                        placeholder="At least 8 characters"
+                        value={passwordData.newPassword}
+                        onChange={(e) =>
+                          setPasswordData((prev) => ({
+                            ...prev,
+                            newPassword: e.target.value,
+                          }))
+                        }
+                        required
+                      />
+                    </div>
+
+                    {message && <div className="message">{message}</div>}
+
+                    <button
+                      type="submit"
+                      className="secondary-button"
+                      disabled={passwordLoading}
+                    >
+                      {passwordLoading ? "Updating..." : "Update Password"}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {page === "dashboard" ? (
+              <FinalDashboard
+                user={user}
+                onOpenSafety={() => navigate("safety")}
+                onOpenContacts={() => navigate("contacts")}
+                onOpenCareer={() => navigate("career")}
+                onOpenEntrepreneurship={() => navigate("entrepreneurship")}
+                onEditProfile={startEditProfile}
+              />
+            ) : page === "safety" ? (
+              <SafetyCenter
+                onOpenContacts={() => navigate("contacts")}
+                notify={notify}
+              />
+            ) : page === "contacts" ? (
+              <Contacts notify={notify} />
+            ) : page === "career" ? (
+              <CareerDashboard notify={notify} />
+            ) : page === "entrepreneurship" ? (
+              <EntrepreneurshipDashboard />
+            ) : null}
+          </section>
+        </main>
+
+        <Footer onNavigate={navigate} />
+        <Toast toasts={toasts} onDismiss={dismissToast} />
+      </div>
+    );
+  }
 
   return (
     <div className="auth-page">
-
       <div className="auth-decoration decoration-one" />
-
       <div className="auth-decoration decoration-two" />
 
       <main className="auth-container">
-
-        {/* BRAND PANEL */}
-
         <section className="brand-panel">
-
           <div className="brand-large">
-
-            <div className="brand-icon large">
-              S
-            </div>
-
-            <h1>
-              Sakhi
-            </h1>
-
-            <p>
-              Empower. Connect. Protect.
-            </p>
-
+            <div className="brand-icon large">S</div>
+            <h1>Sakhi</h1>
+            <p>Empower. Connect. Protect.</p>
           </div>
 
           <div className="brand-message">
-
             <h2>
               A safer digital space,
               <br />
               designed for women.
             </h2>
-
             <p>
-              Sakhi brings safety,
-              empowerment, community
-              and opportunity together
-              in one place.
+              Sakhi brings personal safety, emergency SOS, career discovery,
+              freelancing, mentorship, and entrepreneurship together in one place.
             </p>
-
           </div>
 
           <div className="brand-points">
-
-            <span>
-              ✓ Safe
-            </span>
-
-            <span>
-              ✓ Supportive
-            </span>
-
-            <span>
-              ✓ Empowering
-            </span>
-
+            <span>✓ Safe</span>
+            <span>✓ Supportive</span>
+            <span>✓ Empowering</span>
           </div>
-
         </section>
 
-        {/* AUTH CARD */}
-
         <section className="auth-card">
-
           <div className="auth-header">
-
             <span className="eyebrow">
-              {page === "login"
-                ? "WELCOME BACK"
-                : "JOIN SAKHI"}
+              {page === "login" ? "WELCOME BACK" : "JOIN SAKHI"}
             </span>
-
             <h2>
-              {page === "login"
-                ? "Sign in to your account"
-                : "Create your account"}
+              {page === "login" ? "Sign in to your account" : "Create your account"}
             </h2>
-
             <p>
               {page === "login"
                 ? "Continue your Sakhi journey."
                 : "Create your safe space with Sakhi."}
             </p>
-
           </div>
 
-          {/* LOGIN */}
-
           {page === "login" ? (
-            <form
-              className="auth-form"
-              onSubmit={handleLogin}
-            >
-
+            <form className="auth-form" onSubmit={handleLogin}>
               <div className="input-group">
-
-                <label>
-                  Email
-                </label>
-
+                <label>Email</label>
                 <input
                   type="email"
                   name="email"
                   placeholder="Enter your email"
-                  value={
-                    loginData.email
-                  }
-                  onChange={
-                    handleLoginChange
-                  }
+                  value={loginData.email}
+                  onChange={handleLoginChange}
                   required
                 />
-
               </div>
 
               <div className="input-group">
-
-                <label>
-                  Password
-                </label>
-
+                <label>Password</label>
                 <input
                   type="password"
                   name="password"
                   placeholder="Enter your password"
-                  value={
-                    loginData.password
-                  }
-                  onChange={
-                    handleLoginChange
-                  }
+                  value={loginData.password}
+                  onChange={handleLoginChange}
                   required
                 />
-
               </div>
 
-              {message && (
-                <div className="message">
-                  {message}
-                </div>
-              )}
+              {message && <div className="message">{message}</div>}
 
-              <button
-                type="submit"
-                className="primary-button"
-                disabled={loading}
-              >
-                {loading
-                  ? "Signing in..."
-                  : "Sign In"}
+              <button type="submit" className="primary-button" disabled={loading}>
+                {loading ? "Signing in..." : "Sign In"}
               </button>
-
             </form>
           ) : (
-            /* REGISTER */
-
-            <form
-              className="auth-form"
-              onSubmit={handleRegister}
-            >
-
+            <form className="auth-form" onSubmit={handleRegister}>
               <div className="input-group">
-
-                <label>
-                  Full Name
-                </label>
-
+                <label>Full Name</label>
                 <input
                   type="text"
                   name="name"
                   placeholder="Enter your name"
-                  value={
-                    registerData.name
-                  }
-                  onChange={
-                    handleRegisterChange
-                  }
+                  value={registerData.name}
+                  onChange={handleRegisterChange}
                   required
                 />
-
               </div>
 
               <div className="input-group">
-
-                <label>
-                  Email
-                </label>
-
+                <label>Email</label>
                 <input
                   type="email"
                   name="email"
                   placeholder="Enter your email"
-                  value={
-                    registerData.email
-                  }
-                  onChange={
-                    handleRegisterChange
-                  }
+                  value={registerData.email}
+                  onChange={handleRegisterChange}
                   required
                 />
-
               </div>
 
               <div className="input-group">
-
-                <label>
-                  Phone
-                </label>
-
+                <label>Phone (optional)</label>
                 <input
                   type="tel"
                   name="phone"
                   placeholder="10-digit phone number"
-                  value={
-                    registerData.phone
-                  }
-                  onChange={
-                    handleRegisterChange
-                  }
+                  value={registerData.phone}
+                  onChange={handleRegisterChange}
                   pattern="[0-9]{10}"
                   title="Phone number must contain exactly 10 digits"
                 />
-
               </div>
 
               <div className="input-group">
-
-                <label>
-                  Password
-                </label>
-
+                <label>Password</label>
                 <input
                   type="password"
                   name="password"
                   placeholder="At least 8 characters"
-                  value={
-                    registerData.password
-                  }
-                  onChange={
-                    handleRegisterChange
-                  }
+                  value={registerData.password}
+                  onChange={handleRegisterChange}
                   minLength={8}
                   required
                 />
-
               </div>
 
-              {message && (
-                <div className="message">
-                  {message}
-                </div>
-              )}
+              {message && <div className="message">{message}</div>}
 
-              <button
-                type="submit"
-                className="primary-button"
-                disabled={loading}
-              >
-                {loading
-                  ? "Creating account..."
-                  : "Create Account"}
+              <button type="submit" className="primary-button" disabled={loading}>
+                {loading ? "Creating account..." : "Create Account"}
               </button>
-
             </form>
           )}
 
-          {/* AUTH SWITCH */}
-
           <div className="auth-switch">
-
             {page === "login" ? (
               <>
-                Don't have an account?
-
+                Don&apos;t have an account?{" "}
                 <button
                   onClick={() => {
-                    setPage("register");
-                    setMessage("");
+                    navigate("register");
                   }}
                 >
                   Create one
@@ -933,25 +641,21 @@ function App() {
               </>
             ) : (
               <>
-                Already have an account?
-
+                Already have an account?{" "}
                 <button
                   onClick={() => {
-                    setPage("login");
-                    setMessage("");
+                    navigate("login");
                   }}
                 >
                   Sign in
                 </button>
               </>
             )}
-
           </div>
-
         </section>
-
       </main>
 
+      <Toast toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

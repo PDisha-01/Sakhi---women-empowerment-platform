@@ -1,16 +1,28 @@
-
 const express = require("express");
-
-const {
-  getFreelanceOpportunities,
-  getFreelanceOpportunityById,
-} = require("../controllers/freelance.controller");
+const freelanceController = require("../controllers/freelance.controller");
+const { authenticate, requireRole } = require("../middleware/auth.middleware");
+const { validate } = require("../middleware/validate.middleware");
+const { createFreelanceSchema } = require("../validators/schemas");
 
 const router = express.Router();
 
-router.get("/", getFreelanceOpportunities);
+// Public browsing with search, filtering, and pagination
+router.get("/", freelanceController.getFreelanceOpportunities);
+router.get("/:id", freelanceController.getFreelanceOpportunityById);
 
-router.get("/:id", getFreelanceOpportunityById);
+// Admin-only management
+router.post(
+  "/",
+  authenticate,
+  requireRole("ADMIN"),
+  validate(createFreelanceSchema),
+  freelanceController.createFreelanceOpportunity
+);
+router.delete(
+  "/:id",
+  authenticate,
+  requireRole("ADMIN"),
+  freelanceController.deleteFreelanceOpportunity
+);
 
 module.exports = router;
-

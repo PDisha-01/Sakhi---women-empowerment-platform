@@ -1,53 +1,30 @@
-const { PrismaClient } = require("@prisma/client");
-const { PrismaPg } = require("@prisma/adapter-pg");
-
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
-});
-
-const prisma = new PrismaClient({
-  adapter,
-});
+const prisma = require("../lib/prisma");
+const { AppError } = require("../lib/errors");
+const { PUBLIC_USER_SELECT } = require("./auth.service");
 
 async function getUserProfile(userId) {
   const user = await prisma.user.findUnique({
-    where: {
-      id: userId,
-    },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      role: true,
-      phone: true,
-      createdAt: true,
-    },
+    where: { id: userId },
+    select: PUBLIC_USER_SELECT,
   });
 
   if (!user) {
-    throw new Error("User not found");
+    throw new AppError(404, "User not found");
   }
 
   return user;
 }
 
 async function updateUserProfile(userId, data) {
-  const user = await prisma.user.update({
-    where: {
-      id: userId,
-    },
-    data,
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      role: true,
-      phone: true,
-      createdAt: true,
-    },
-  });
+  const updateData = {};
+  if (data.name !== undefined) updateData.name = data.name;
+  if (data.phone !== undefined) updateData.phone = data.phone;
 
-  return user;
+  return prisma.user.update({
+    where: { id: userId },
+    data: updateData,
+    select: PUBLIC_USER_SELECT,
+  });
 }
 
 module.exports = {

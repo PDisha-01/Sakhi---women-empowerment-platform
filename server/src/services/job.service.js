@@ -1,126 +1,94 @@
-const { PrismaClient } = require("@prisma/client");
+const prisma = require("../lib/prisma");
+const { AppError, parsePagination, buildMeta } = require("../lib/errors");
 
-const prisma = new PrismaClient();
-
-async function getJobs(filters = {}) {
-  const {
-    search,
-    category,
-    location,
-    jobType,
-  } = filters;
+async function getJobs(query = {}) {
+  const { search, category, location, jobType } = query;
+  const { page, limit, skip } = parsePagination(query);
 
   const where = {};
 
-  if (category) {
-    where.category = {
-      equals: category,
-      mode: "insensitive",
-    };
+  if (category && category !== "all") {
+    where.category = { equals: category, mode: "insensitive" };
   }
 
-  if (location) {
-    where.location = {
-      contains: location,
-      mode: "insensitive",
-    };
+  if (location && location !== "all") {
+    where.location = { contains: location, mode: "insensitive" };
   }
 
-  if (jobType) {
-    where.jobType = {
-      equals: jobType,
-      mode: "insensitive",
-    };
+  if (jobType && jobType !== "all") {
+    where.jobType = { equals: jobType, mode: "insensitive" };
   }
 
-  if (search) {
+  if (search && search.trim()) {
+    const q = search.trim();
     where.OR = [
-      {
-        title: {
-          contains: search,
-          mode: "insensitive",
-        },
-      },
-      {
-        company: {
-          contains: search,
-          mode: "insensitive",
-        },
-      },
-      {
-        description: {
-          contains: search,
-          mode: "insensitive",
-        },
-      },
-      {
-        skills: {
-          contains: search,
-          mode: "insensitive",
-        },
-      },
+      { title: { contains: q, mode: "insensitive" } },
+      { company: { contains: q, mode: "insensitive" } },
+      { description: { contains: q, mode: "insensitive" } },
+      { skills: { contains: q, mode: "insensitive" } },
+      { location: { contains: q, mode: "insensitive" } },
     ];
   }
 
-  return prisma.job.findMany({
-    where,
-    orderBy: {
-      createdAt: "desc",
+  const [jobs, total, categoriesRaw, jobTypesRaw] = await Promise.all([
+    prisma.job.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip,
+      take: limit,
+    }),
+    prisma.job.count({ where }),
+    prisma.job.findMany({ select: { category: true }, distinct: ["category"] }),
+    prisma.job.findMany({ select: { jobType: true }, distinct: ["jobType"] }),
+  ]);
+
+  return {
+    jobs,
+    meta: buildMeta(total, page, limit),
+    facets: {
+      categories: categoriesRaw.map((c) => c.category).sort(),
+      jobTypes: jobTypesRaw.map((t) => t.jobType).sort(),
     },
-  });
+  };
 }
 
 async function getJobById(jobId) {
-  return prisma.job.findUnique({
-    where: {
-      id: Number(jobId),
+  const job = await prisma.job.findUnique({ where: { id: jobId } });
+  if (!job) {
+    throw new AppError(404, "Job not found");
+  }
+  return job;
+}
+
+async function createJob(jobData) {
+  return prisma.job.create({
+    data: {
+      title: jobData.title,
+      company: jobData.company,
+      description: jobData.description,
+      location: jobData.location,
+      jobType: jobData.jobType,
+      category: jobData.category,
+      salary: jobData.salary ?? null,
+      skills: jobData.skills ?? null,
+      applyUrl: jobData.applyUrl ?? null,
+      updatedAt: new Date(),
     },
   });
 }
 
-async function createJob(jobData) {
-  const {
-    title,
-    company,
-    description,
-    location,
-    jobType,
-    category,
-    salary,
-    skills,
-    applyUrl,
-  } = jobData;
-
-  if (
-    !title ||
-    !company ||
-    !description ||
-    !location ||
-    !jobType ||
-    !category
-  ) {
-    throw new Error(
-      "Title, company, description, location, job type and category are required"
-    );
+async function deleteJob(jobId) {
+  const existing = await prisma.job.findUnique({ where: { id: jobId } });
+  if (!existing) {
+    throw new AppError(404, "Job not found");
   }
-
-  return prisma.job.create({
-    data: {
-      title,
-      company,
-      description,
-      location,
-      jobType,
-      category,
-      salary: salary || null,
-      skills: skills || null,
-      applyUrl: applyUrl || null,
-    },
-  });
+  await prisma.job.delete({ where: { id: jobId } });
+  return true;
 }
 
 module.exports = {
   getJobs,
   getJobById,
   createJob,
+  deleteJob,
 };

@@ -1,137 +1,49 @@
 const contactsService = require("../services/contact.service");
+const { asyncHandler, parsePositiveInt } = require("../lib/errors");
 
+const createContact = asyncHandler(async (req, res) => {
+  const contact = await contactsService.createContact(req.user.userId, req.body);
 
-async function createContact(req, res) {
-  try {
-    const userId = req.user.userId;
+  return res.status(201).json({
+    success: true,
+    message: "Emergency contact added successfully",
+    contact,
+  });
+});
 
-    const contact = await contactsService.createContact(
-      userId,
-      req.body
-    );
+const getContacts = asyncHandler(async (req, res) => {
+  const contacts = await contactsService.getContacts(req.user.userId);
 
-    return res.status(201).json({
-      success: true,
-      message: "Emergency contact added successfully",
-      contact,
-    });
+  return res.status(200).json({
+    success: true,
+    contacts,
+  });
+});
 
-  } catch (error) {
-    console.error("Create contact error:", error);
+const updateContact = asyncHandler(async (req, res) => {
+  const contactId = parsePositiveInt(req.params.id, "contact ID");
+  const contact = await contactsService.updateContact(
+    req.user.userId,
+    contactId,
+    req.body
+  );
 
-    if (error.message === "Name and phone are required") {
-      return res.status(400).json({
-        success: false,
-        message: error.message,
-      });
-    }
+  return res.status(200).json({
+    success: true,
+    message: "Emergency contact updated successfully",
+    contact,
+  });
+});
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to add emergency contact",
-    });
-  }
-}
+const deleteContact = asyncHandler(async (req, res) => {
+  const contactId = parsePositiveInt(req.params.id, "contact ID");
+  await contactsService.deleteContact(req.user.userId, contactId);
 
-
-async function getContacts(req, res) {
-  try {
-    const userId = req.user.userId;
-
-    const contacts =
-      await contactsService.getContacts(userId);
-
-    return res.status(200).json({
-      success: true,
-      contacts,
-    });
-
-  } catch (error) {
-    console.error("Get contacts error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch emergency contacts",
-    });
-  }
-}
-
-
-async function updateContact(req, res) {
-  try {
-    const userId = req.user.userId;
-    const contactId = req.params.id;
-
-    const contact =
-      await contactsService.updateContact(
-        userId,
-        contactId,
-        req.body
-      );
-
-    return res.status(200).json({
-      success: true,
-      message: "Emergency contact updated successfully",
-      contact,
-    });
-
-  } catch (error) {
-    console.error("Update contact error:", error);
-
-    if (error.message === "Name and phone are required") {
-      return res.status(400).json({
-        success: false,
-        message: error.message,
-      });
-    }
-
-    if (error.message === "Contact not found") {
-      return res.status(404).json({
-        success: false,
-        message: error.message,
-      });
-    }
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to update emergency contact",
-    });
-  }
-}
-
-
-async function deleteContact(req, res) {
-  try {
-    const userId = req.user.userId;
-    const contactId = req.params.id;
-
-    await contactsService.deleteContact(
-      userId,
-      contactId
-    );
-
-    return res.status(200).json({
-      success: true,
-      message: "Emergency contact deleted successfully",
-    });
-
-  } catch (error) {
-    console.error("Delete contact error:", error);
-
-    if (error.message === "Contact not found") {
-      return res.status(404).json({
-        success: false,
-        message: error.message,
-      });
-    }
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to delete emergency contact",
-    });
-  }
-}
-
+  return res.status(200).json({
+    success: true,
+    message: "Emergency contact deleted successfully",
+  });
+});
 
 module.exports = {
   createContact,

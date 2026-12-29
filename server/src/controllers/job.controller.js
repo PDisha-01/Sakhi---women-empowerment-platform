@@ -1,88 +1,48 @@
 const jobService = require("../services/job.service");
+const { asyncHandler, parsePositiveInt } = require("../lib/errors");
 
-async function getJobs(req, res) {
-  try {
-    const jobs = await jobService.getJobs({
-      search: req.query.search,
-      category: req.query.category,
-      location: req.query.location,
-      jobType: req.query.jobType,
-    });
+const getJobs = asyncHandler(async (req, res) => {
+  const result = await jobService.getJobs(req.query);
 
-    return res.status(200).json({
-      success: true,
-      jobs,
-    });
-  } catch (error) {
-    console.error("Get jobs error:", error);
+  return res.status(200).json({
+    success: true,
+    ...result,
+  });
+});
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch jobs",
-    });
-  }
-}
+const getJobById = asyncHandler(async (req, res) => {
+  const jobId = parsePositiveInt(req.params.id, "job ID");
+  const job = await jobService.getJobById(jobId);
 
-async function getJobById(req, res) {
-  try {
-    const job = await jobService.getJobById(
-      req.params.id
-    );
+  return res.status(200).json({
+    success: true,
+    job,
+  });
+});
 
-    if (!job) {
-      return res.status(404).json({
-        success: false,
-        message: "Job not found",
-      });
-    }
+const createJob = asyncHandler(async (req, res) => {
+  const job = await jobService.createJob(req.body);
 
-    return res.status(200).json({
-      success: true,
-      job,
-    });
-  } catch (error) {
-    console.error("Get job error:", error);
+  return res.status(201).json({
+    success: true,
+    message: "Job created successfully",
+    job,
+  });
+});
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch job",
-    });
-  }
-}
+const deleteJob = asyncHandler(async (req, res) => {
+  const jobId = parsePositiveInt(req.params.id, "job ID");
+  await jobService.deleteJob(jobId);
 
-async function createJob(req, res) {
-  try {
-    const job = await jobService.createJob(
-      req.body
-    );
-
-    return res.status(201).json({
-      success: true,
-      message: "Job created successfully",
-      job,
-    });
-  } catch (error) {
-    console.error("Create job error:", error);
-
-    if (
-      error.message ===
-      "Title, company, description, location, job type and category are required"
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: error.message,
-      });
-    }
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to create job",
-    });
-  }
-}
+  return res.status(200).json({
+    success: true,
+    message: "Job deleted successfully",
+  });
+});
 
 module.exports = {
   getJobs,
   getJobById,
   createJob,
+  deleteJob,
 };
